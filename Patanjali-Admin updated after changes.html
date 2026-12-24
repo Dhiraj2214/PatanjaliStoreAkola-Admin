@@ -1,0 +1,1564 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#264b32">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"%3E%3Crect width="64" height="64" rx="16" fill="%23dcebcf"/%3E%3Cpath d="M18 46c0-14 9-24 28-26-1 17-10 26-28 26z" fill="%23315d40"/%3E%3Cpath d="M18 46l12-12" stroke="%23fffef8" stroke-width="3" stroke-linecap="round" fill="none"/%3E%3C/svg%3E">
+  <title>Patanjali Store · Admin</title>
+  <style>
+:root{color-scheme:light;--ink:#203629;--muted:#607264;--green:#315d40;--deep:#234930;--pista:#dcebcf;--paper:#f7f7ef;--card:#fffef8;--line:#dfe5d7;--amber:#94611f;--red:#a13e32;--shadow:0 3px 14px #263b2710;--radius:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);font-size:17px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding-bottom:105px}button,input,select,textarea{font:inherit}button,a,input,select,textarea{outline-offset:3px}button{cursor:pointer;color:inherit}button:disabled{opacity:.55;cursor:not-allowed}button{border:0;background:none}a{color:var(--deep)}.topbar{height:82px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 max(24px,calc((100vw - 1240px)/2));background:var(--card);border-bottom:1px solid var(--line)}.brand{display:flex;align-items:center;gap:13px}.brand-mark{height:48px;width:48px;display:grid;place-items:center;border-radius:16px;background:var(--deep);color:#e6f0d9}.brand-mark svg{width:37px;height:37px}.brand strong,.brand span{display:block}.brand strong{font-family:Georgia,serif;font-size:23px;line-height:1.12;letter-spacing:-.6px}.brand span{color:var(--muted);font-size:13px;margin-top:4px}.connection{display:flex;align-items:center;gap:9px;border:1px solid var(--line);border-radius:30px;padding:10px 15px;min-height:44px;font-size:14px;font-weight:650;background:var(--card)}.dot{width:10px;height:10px;border-radius:50%;background:#c28a38}.connection.good .dot{background:#40875a}.connection.bad .dot{background:var(--red)}
+main{max-width:1240px;margin:0 auto;padding:34px 24px 30px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.16em;font-weight:750;color:var(--green);margin:0 0 9px}.pagehead{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:24px}.pagehead h1{font:500 clamp(34px,4vw,52px)/1.08 Georgia,serif;letter-spacing:-1.7px;margin:0}.pagehead p,.subtle{color:var(--muted);margin:7px 0 0;line-height:1.5}.date{font-size:15px;color:var(--muted);white-space:nowrap}.hero{position:relative;overflow:hidden;background:var(--deep);color:#fffdf1;border-radius:26px;padding:25px 28px;display:flex;align-items:center;justify-content:space-between;gap:18px;box-shadow:var(--shadow);margin-bottom:22px}.hero:after{content:"";position:absolute;right:14%;top:-95px;width:220px;height:220px;border:1px solid #ffffff22;border-radius:50%;box-shadow:0 0 0 22px #ffffff0a,0 0 0 44px #ffffff08;pointer-events:none}.hero>*{position:relative;z-index:1}.hero .eyebrow{color:#c7ddba;margin-bottom:7px}.hero h2{font:500 30px/1.15 Georgia,serif;margin:0 0 6px}.hero p{margin:0;color:#e1eada;font-size:16px;line-height:1.4}.switch{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-radius:28px;font-weight:700;border:1px solid currentColor;white-space:nowrap}.switch .track{width:42px;height:24px;border-radius:20px;background:#a6ae9e;display:flex;align-items:center;padding:3px}.switch .track:before{content:"";height:18px;width:18px;background:#fff;border-radius:50%}.switch[aria-checked=true] .track{background:#50865c;justify-content:flex-end}.hero .switch{background:#f0f6e5;color:var(--deep);border:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:22px}.metric,.panel,.rowcard,.module{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.metric{padding:19px;min-height:125px}.metric .iconbox{display:grid;place-items:center;width:34px;height:34px;background:var(--pista);border-radius:11px;color:var(--deep);margin-bottom:13px}.icon{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}.metric strong{font:600 29px/1.1 Georgia,serif;display:block}.metric span{display:block;color:var(--muted);font-weight:600;font-size:15px;margin-top:5px}.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:18px}.panel{padding:22px;min-width:0}.panel h2,.section-title{font:500 25px/1.2 Georgia,serif;letter-spacing:-.5px;margin:0}.panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.empty{padding:23px 14px;text-align:center;border:1px dashed var(--line);border-radius:15px;color:var(--muted);line-height:1.5}.empty .icon{display:block;margin:0 auto 8px;width:30px;height:30px}.notice{padding:14px 17px;border:1px solid #d6dfc8;background:#ecf2e3;border-radius:15px;color:var(--deep);line-height:1.45;margin:0 0 18px}.notice.warn{background:#fff3de;border-color:#ead5b1;color:#744a14}.notice p{margin:3px 0}.primary,.secondary,.danger{min-height:48px;padding:10px 18px;border-radius:13px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.primary{background:var(--deep);color:white}.secondary{background:var(--card);border:1px solid var(--line);color:var(--deep)}.danger{background:#fff0eb;color:var(--red);border:1px solid #edc3b8}.small{min-height:40px;padding:7px 12px;font-size:15px}.textbtn{color:var(--green);font-weight:700;min-height:40px;padding:5px}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:17px}.toolbar input{flex:1;min-width:180px}.field,input,select,textarea{border:1px solid #cad5c5;background:#fffefb;color:var(--ink);border-radius:12px;min-height:48px;padding:10px 12px;max-width:100%}label.fieldlabel{display:grid;gap:6px;font-weight:650;font-size:15px}label.fieldlabel input,label.fieldlabel select,label.fieldlabel textarea{width:100%;font-weight:400;font-size:17px}textarea{resize:vertical;min-height:90px}.stack{display:grid;gap:13px}.rowcard{padding:18px;display:grid;gap:12px}.rowtop{display:flex;align-items:start;justify-content:space-between;gap:12px}.rowtop h3,.module h3{margin:0;font-size:19px}.meta{font-size:15px;color:var(--muted);line-height:1.5}.pill{display:inline-flex;align-items:center;border-radius:20px;padding:5px 11px;background:var(--pista);color:var(--deep);font-size:14px;font-weight:700;white-space:nowrap}.pill.muted{background:#eceee7;color:var(--muted)}.actions{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.variant{border-top:1px solid var(--line);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.module{padding:19px;text-align:left;display:flex;gap:13px;align-items:center;min-height:90px;width:100%}.module .iconbox{background:var(--pista);color:var(--deep);border-radius:14px;padding:12px}.module .meta{margin-top:4px}.module .chev{margin-left:auto}.statusline{display:grid;grid-template-columns:minmax(100px,1fr) 2fr 35px;gap:10px;align-items:center;margin:12px 0;font-size:15px}.bar{height:9px;background:#e9eee1;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#6c9565;border-radius:8px}.minirow{padding:12px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}.minirow:last-child{border-bottom:0}.minirow button{text-align:left}.divider{border:0;border-top:1px solid var(--line);margin:13px 0}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.full{grid-column:1/-1}
+#nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -3px 16px #263b270b}#nav button{flex:1;max-width:165px;min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:14px;font-weight:650;border-radius:15px}#nav button[aria-current=page]{background:var(--pista);color:var(--deep)}#nav .icon{width:23px;height:23px}dialog{border:1px solid var(--line);border-radius:23px;background:var(--card);color:var(--ink);width:min(560px,calc(100% - 24px));max-height:88vh;padding:22px;box-shadow:0 18px 65px #18291d33}dialog::backdrop{background:#1a2c20a0}.dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.dialog-head h2{font:500 27px Georgia,serif;margin:0}.dialog-foot{display:flex;justify-content:flex-end;gap:10px;margin-top:20px;flex-wrap:wrap}#toast{position:fixed;z-index:20;bottom:95px;left:50%;transform:translateX(-50%);background:var(--deep);color:white;padding:12px 18px;border-radius:13px;box-shadow:var(--shadow);display:none;max-width:90%;text-align:center}#toast.error{background:var(--red)}.thumb{width:54px;height:54px;object-fit:cover;border-radius:12px;background:var(--pista);display:grid;place-items:center;color:var(--deep);flex:none}.identity{display:flex;gap:12px;align-items:center}.back{margin-bottom:12px}.loading{padding:24px;color:var(--muted)}.dangertext{color:var(--red)}.checkline{display:flex;align-items:center;gap:10px;min-height:44px}.checkline input{min-height:20px;width:20px;height:20px}.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.detail-grid b{display:block;font-size:14px;color:var(--muted)}.detail-grid span{overflow-wrap:anywhere}
+@media(max-width:760px){.topbar{height:70px;padding:0 15px}.brand-mark{width:42px;height:42px}.brand strong{font-size:20px}.brand span{font-size:11px}.connection{padding:8px 10px;font-size:12px}main{padding:23px 14px}.pagehead{align-items:start;flex-direction:column;gap:5px;margin-bottom:18px}.date{font-size:13px}.hero{padding:19px;align-items:start;flex-direction:column}.hero h2{font-size:25px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{padding:14px;min-height:105px}.metric strong{font-size:25px}.metric span{font-size:14px}.grid2,.formgrid{grid-template-columns:1fr}.panel{padding:17px}.full{grid-column:auto}#nav{padding-left:5px;padding-right:5px;gap:2px}#nav button{font-size:11px;min-width:0;min-height:55px;border-radius:12px}#nav .icon{width:21px;height:21px}.detail-grid{grid-template-columns:1fr}.rowcard{padding:15px}}
+@media(prefers-reduced-motion:no-preference){button{transition:background .15s,border-color .15s}button:active:not(:disabled){filter:brightness(.96)}}
+@media(max-width:480px){
+ :root{font-size:16px}
+ body{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+ main{padding:19px 12px 24px}
+ .topbar{padding:0 12px;gap:8px}
+ .brand{gap:8px}
+ .brand-mark{width:36px;height:36px;border-radius:12px}
+ .brand-mark svg{width:29px;height:29px}
+ .brand strong{font-size:18px}
+ .brand span{font-size:11px}
+ .connection{font-size:12px;padding:7px 9px;min-height:40px}
+ .pagehead h1{font-size:36px}
+ .hero,.panel,.rowcard,.metric{border-radius:16px}
+ .hero{margin-bottom:14px}
+ .metrics{margin-bottom:14px}
+ .panel{padding:15px}
+ .grid2{gap:12px}
+ .panel h2{font-size:22px}
+ .toolbar{gap:8px}
+ .toolbar input,.toolbar select{width:100%;min-width:0;flex:auto}
+ .actions{gap:8px}
+ .actions .secondary,.variant .secondary{min-height:44px}
+ .fieldlabel input,.fieldlabel select,.fieldlabel textarea,.toolbar input,.toolbar select{font-size:16px}
+ #nav button{font-size:12px;min-height:54px;padding:3px 0;gap:4px}
+ #nav .icon{width:20px;height:20px}
+ dialog{width:calc(100% - 16px);max-height:88vh;max-height:88dvh;padding:16px}
+ .detail-grid{grid-template-columns:1fr}
+ .dialog-foot .primary{width:100%}
+}
+
+
+
+/* ---- login gate ---- */
+#gate{display:none;min-height:100vh;min-height:100dvh;align-items:center;justify-content:center;padding:24px}
+body.locked #gate{display:flex}
+body.locked .topbar,body.locked main,body.locked #nav{display:none}
+body.locked{padding-bottom:0}
+.gate-card{width:min(420px,100%);background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:28px 24px;box-shadow:var(--shadow);display:grid;gap:16px}
+.gate-card .brand-mark{margin:0 auto}
+.gate-card h1{font:500 30px/1.15 Georgia,serif;letter-spacing:-.8px;margin:0;text-align:center}
+.gate-card p.subtle{text-align:center;margin:0}
+.gate-card .notice{margin:0}
+.gate-card .primary{width:100%}
+.pwrow{display:flex;align-items:center;gap:10px;font-size:15px}
+.pwrow input{width:20px;height:20px}
+</style>
+<style>
+.workspace-tools{display:flex;gap:10px;align-items:center;justify-content:flex-end;flex-wrap:wrap;padding:8px max(15px,calc((100vw - 1240px)/2));background:var(--card);border-bottom:1px solid var(--line)}
+.workspace-tools select{min-height:42px;padding:6px 10px}
+.workspace-tools .meta{margin-right:auto}
+.credit-footer{max-width:1240px;margin:0 auto;padding:8px 24px 25px;display:flex;justify-content:center}
+body.locked .workspace-tools,body.locked .credit-footer{display:none}
+.sequence{display:inline-grid;place-items:center;min-width:36px;height:36px;border-radius:12px;background:var(--pista);color:var(--deep);font-weight:750}
+.category-group{display:grid;gap:10px}
+.category-child{padding:12px;border:1px solid var(--line);border-radius:15px;background:var(--paper);display:grid;gap:9px}
+.image-picker{display:grid;gap:9px;grid-column:1/-1;padding:12px;border:1px solid var(--line);border-radius:14px}
+.image-picker img{width:86px;height:86px;border-radius:12px;object-fit:cover}
+.image-picker input[type=file]{width:100%;min-height:44px}
+.image-picker progress{width:100%;accent-color:var(--green)}
+.offer-tag{font-size:14px;font-weight:750;color:var(--deep);background:var(--pista);padding:5px 11px;border-radius:20px}
+@media(max-width:600px){.workspace-tools{justify-content:space-between;padding:8px 12px}.workspace-tools .meta{font-size:12px}.credit-footer{padding:6px 12px 22px}.actions button{min-height:44px}}
+
+</style>
+</head>
+<body class="locked">
+  <section id="gate" aria-labelledby="gateTitle">
+    <form id="gateForm" class="gate-card" autocomplete="on">
+      <div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 38V21M24 29C13 29 9 22 9 12c11 0 17 6 15 17ZM24 24c-1-10 5-17 16-19 1 11-5 19-16 19Z" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h1 id="gateTitle">Patanjali Store</h1>
+      <p class="subtle">Akola · Store administration<br>Enter the admin password to continue.</p>
+      <p id="gateMsg" class="notice warn" role="alert" hidden></p>
+      <label class="fieldlabel">Password<input id="gatePw" name="password" type="password" autocomplete="current-password" required maxlength="200"></label>
+      <label class="pwrow"><input type="checkbox" id="gateShow"> Show password</label>
+      <label class="pwrow"><input type="checkbox" id="gateKeep" checked> Keep me signed in on this device (12 hours)</label>
+      <button class="primary" type="submit" id="gateBtn">Sign in</button>
+    </form>
+  </section>
+  <header class="topbar">
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M24 38V21M24 29C13 29 9 22 9 12c11 0 17 6 15 17ZM24 24c-1-10 5-17 16-19 1 11-5 19-16 19Z" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><strong>Patanjali Store</strong><span>Akola · Store administration</span></div></div>
+    <button class="connection" id="connection" type="button"><span class="dot"></span><span id="connectionText">Checking connection</span></button>
+  </header>
+  <main id="main" tabindex="-1" aria-live="polite"></main>
+  <nav id="nav" aria-label="Main navigation"></nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <dialog id="dialog"><div id="dialogBody"></div></dialog>
+  <noscript>JavaScript is required to load the store.</noscript>
+<script>
+'use strict';
+const ENDPOINT='https://script.google.com/macros/s/AKfycbz5GTAzx9Wk8yoC7WOh67lTNylslvdBNi6dvDxWq8CecvAp3NFi8enRs8XQIf7EHnxs/exec';
+const icons={
+ Home:'<path d="m3 10 9-7 9 7v10H3z"/><path d="M9 20v-7h6v7"/>',
+ Orders:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+ Stock:'<path d="m3 7 9-4 9 4v10l-9 4-9-4z"/><path d="m3 7 9 4 9-4M12 11v10M7 5l9 4"/>',
+ Prices:'<path d="M5 4h8l8 8-9 9-8-8V5z"/><circle cx="9" cy="9" r="1.5"/>',
+ Category:'<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="14" y="3" width="7" height="8" rx="2"/><rect x="3" y="14" width="8" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+ More:'<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>',
+ sales:'<path d="M5 19V9m7 10V5m7 14v-7M3 21h18"/>',
+ cancel:'<circle cx="12" cy="12" r="9"/><path d="m9 9 6 6m0-6-6 6"/>',
+ open:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l4 2"/>',
+ leaf:'<path d="M4 20c2-8 7-14 16-17 0 10-5 17-14 15M5 19l9-9"/>',
+ search:'<circle cx="10" cy="10" r="6"/><path d="m15 15 6 6"/>',
+ chevron:'<path d="m9 5 7 7-7 7"/>',
+ box:'<path d="M3 8h18v13H3zM2 4h20v4H2zM9 12h6"/>',
+ settings:'<circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ link:'<path d="m10 14 4-4m-6 6-2 2a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m2 10a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-2 2" transform="translate(1 0) scale(.9 1)"/>',
+ image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8" cy="9" r="2"/><path d="m4 18 6-6 4 4 3-3 4 4"/>'
+};
+const icon=n=>'<svg class="icon" aria-hidden="true" viewBox="0 0 24 24">'+(icons[n]||icons.More)+'</svg>';
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=v=>v===null||v===undefined?'—':'₹'+Number(v).toLocaleString('en-IN',{maximumFractionDigits:2});
+const label=v=>String(v||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+const date=v=>{const d=new Date(v);return v&&!isNaN(d)?d.toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'}):'—'};
+const truth=v=>v===true||String(v).toUpperCase()==='TRUE';
+const tabs=['Home','Orders','Stock','Prices','Category','More'];
+const statuses=['placed','accepted','packed','out_for_delivery','delivered','ready_for_pickup','picked_up','cancelled'];
+const flow={placed:['accepted','cancelled'],accepted:['packed','cancelled'],packed:['out_for_delivery','ready_for_pickup','cancelled'],out_for_delivery:['delivered','cancelled'],ready_for_pickup:['picked_up','cancelled']};
+let tab='Home',moduleName='',catalog=null,settings=null,dashboard=null,orders=[],lastCheck=null,connected=false,adminReady=false;
+let query='',filterStatus='',filterType='',generation=0,toastTimer,dialogSubmit=null,publicError='';
+const main=document.querySelector('#main'), dialog=document.querySelector('#dialog'), dialogBody=document.querySelector('#dialogBody');
+/* ---- admin session (token issued by the backend after the password check) ---- */
+const SKEY='psadm_session';
+let session=null;
+function loadSession(){
+ try{const raw=localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY);if(!raw)return null;const x=JSON.parse(raw);if(x&&x.token&&Number(x.exp)>Date.now())return x}catch(e){}
+ return null;
+}
+function saveSession(token,exp,keep){
+ session={token,exp:Number(exp),k:keep?1:0};
+ try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY);(keep?localStorage:sessionStorage).setItem(SKEY,JSON.stringify(session))}catch(e){}
+}
+function clearSession(){session=null;try{localStorage.removeItem(SKEY);sessionStorage.removeItem(SKEY)}catch(e){}}
+const adapter=()=>!!(session&&session.token&&session.exp>Date.now());
+function resetState(){catalog=null;settings=null;dashboard=null;orders=[];adminReady=false;query='';filterStatus='';filterType='';tab='Home';moduleName='';currentOrder=null}
+function showGate(msg,isError=true){
+ document.body.classList.add('locked');
+ if(dialog.open)dialog.close();
+ const m=document.querySelector('#gateMsg');
+ if(msg){m.textContent=msg;m.className='notice '+(isError?'warn':'');m.hidden=false}else m.hidden=true;
+ const pw=document.querySelector('#gatePw');pw.value='';
+ setTimeout(()=>pw.focus(),50);
+}
+function hideGate(){document.body.classList.remove('locked')}
+function toast(msg,error=false){const el=document.querySelector('#toast');el.textContent=msg;el.className=error?'error':'';el.style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.style.display='none',4500)}
+function publicRequestError(){
+ const local=typeof location!=='undefined'&&['file:','content:'].includes(location.protocol);
+ return new Error(local
+  ?'This local file could not reach the store. Publish it on an HTTPS website and open that link in Chrome or Safari.'
+  :'Cannot reach the store. Check your internet connection and try again.');
+}
+function requestWithXHR(body){
+ return new Promise((resolve,reject)=>{
+  const xhr=new XMLHttpRequest();
+  xhr.open('POST',ENDPOINT,true);xhr.timeout=45000;
+  xhr.setRequestHeader('Content-Type','text/plain;charset=UTF-8');
+  xhr.onload=()=>{try{
+   if(xhr.status<200||xhr.status>=300)throw new Error('HTTP '+xhr.status);
+   resolve(JSON.parse(xhr.responseText));
+  }catch(e){reject(e)}};
+  xhr.onerror=()=>reject(publicRequestError());
+  xhr.ontimeout=()=>reject(publicRequestError());
+  xhr.send(body);
+ });
+}
+async function publicRequest(action,data,token){
+ const body=JSON.stringify(token?{action,data,token}:{action,data});
+ if(typeof fetch!=='function'||typeof AbortController==='undefined'){
+  if(typeof XMLHttpRequest==='undefined')throw publicRequestError();
+  return requestWithXHR(body);
+ }
+ const controller=new AbortController(), timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body,redirect:'follow',signal:controller.signal});
+  if(!r.ok)throw new Error('Backend returned HTTP '+r.status);
+  return await r.json();
+ }catch(e){
+  if(e instanceof TypeError&&typeof XMLHttpRequest!=='undefined')return await requestWithXHR(body);
+  if(e.name==='AbortError'||e instanceof TypeError)throw publicRequestError();
+  throw e;
+ }finally{clearTimeout(timer)}
+}
+async function request(action,data={},admin=false){
+ let result;
+ if(admin){
+  if(!adapter()){clearSession();showGate('Please sign in to continue.');throw new Error('Please sign in to continue.')}
+  result=await publicRequest(action,data,session.token);
+ }else{
+  result=await publicRequest(action,data);
+ }
+ if(!result||!result.ok){
+  const code=result?.error?.code;
+  if(admin&&code==='UNAUTHORIZED'){clearSession();resetState();showGate('Your session has ended. Please sign in again.')}
+  const e=new Error(result?.error?.message||'Unexpected backend response');e.code=code;throw e;
+ }
+ lastCheck=new Date();connected=true;connectionUI();return result.data;
+}
+function connectionUI(){
+ const el=document.querySelector('#connection');el.className='connection '+(connected?'good':'bad');
+ document.querySelector('#connectionText').textContent=connected?'Connected':'Connection issue';
+}
+async function publicLoad(){
+ try{settings=await request('settings.get');publicError='';return true}catch(e){publicError=e.message||publicRequestError().message;connected=false;connectionUI();return false}
+}
+async function loadCatalog(){catalog=await request('catalog.get');settings=catalog.settings||settings;return catalog}
+function nav(){
+ document.querySelector('#nav').innerHTML=tabs.map(t=>'<button type="button" data-tab="'+t+'" '+(tab===t?'aria-current="page"':'')+'>'+icon(t)+'<span>'+t+'</span></button>').join('');
+}
+function head(title,desc,eyebrow='Store workspace'){
+ return '<div class="pagehead"><div><p class="eyebrow">'+esc(eyebrow)+'</p><h1>'+esc(title)+'</h1><p>'+esc(desc)+'</p></div></div>';
+}
+function empty(msg,ic='box'){return '<div class="empty">'+icon(ic)+esc(msg)+'</div>'}
+function notice(msg,warn=false){return '<div class="notice '+(warn?'warn':'')+'">'+esc(msg)+'</div>'}
+function loading(){main.innerHTML='<div class="loading">Loading store information…</div>'}
+function failView(e){main.innerHTML=head(tab,'Store workspace')+notice(e.message,true)+'<button class="primary" data-act="reload">Try again</button>'}
+function pill(s){return '<span class="pill '+(s==='cancelled'?'muted':'')+'">'+esc(label(s))+'</span>'}
+function canWrite(){if(adapter())return true;showGate('Please sign in to continue.');return false}
+function confirmAction(message){return window.confirm(message)}
+async function navigate(t,sub=''){
+ tab=t;moduleName=sub;query='';filterStatus='';filterType='';const g=++generation;nav();loading();
+ try{
+  if(t==='Home'){
+   if(!settings)await publicLoad();
+   if(adapter()){
+    try{dashboard=await request('dashboard.get',{},true);adminReady=true}
+    catch(e){dashboard=null;adminReady=false;toast(e.message,true)}
+   }else{dashboard=null;adminReady=false}
+   if(g===generation)renderHome();
+  }else if(t==='Orders'){await loadOrders();if(g===generation)renderOrders()}
+  else if(['Stock','Prices','Category'].includes(t)){if(!catalog)await loadCatalog();if(g===generation)renderCatalogPage()}
+  else if(t==='More'){
+   if(sub&&!['Connect','Data','Shop','Security'].includes(sub)&&!catalog)await loadCatalog();
+   if(sub==='Shop'&&!settings)await publicLoad();
+   if(g===generation)renderMore();
+  }
+ }catch(e){if(g===generation)failView(e)}
+}
+function metric(n,v,ic){return '<div class="metric"><div class="iconbox">'+icon(ic)+'</div><strong>'+esc(v??'—')+'</strong><span>'+esc(n)+'</span></div>'}
+function renderHome(){
+ const d=dashboard, on=settings?.delivery_enabled;
+ const today=new Date().toLocaleDateString('en-IN',{timeZone:'Asia/Kolkata',weekday:'long',day:'numeric',month:'long'});
+ let html='<div class="pagehead"><div><p class="eyebrow">Store overview</p><h1>Home</h1><p>Welcome to your store dashboard.</p></div><div class="date">'+esc(today)+'</div></div>';
+ html+='<section class="hero"><div><p class="eyebrow">Store availability</p><h2>Home delivery</h2><p>'+(on===undefined?'Checking current delivery settings':on?'Delivery is available under your store rules.':'Customers can choose pickup when it is enabled.')+'</p></div><button class="switch" role="switch" aria-checked="'+(on===true)+'" data-act="delivery" '+(on===undefined||!adapter()||!adminReady?'disabled':'')+'><span class="track"></span>'+(on===undefined?'Unknown':on?'ON':'OFF')+'</button></section>';
+ if(publicError)html+=notice(publicError,true)+'<div class="toolbar"><button class="primary" data-act="reload">Retry connection</button></div>';
+ if(!adminReady)html+=notice('Dashboard figures could not be loaded. Tap “Retry connection” to try again.',true);
+ html+='<div class="metrics">'+metric("Today’s orders",d?.today_orders,'Orders')+metric("Today’s sales",d?money(d.today_sales):'—','sales')+metric('Cancelled today',d?.today_cancelled,'cancel')+metric('Open orders',d?.open_orders,'open')+'</div>';
+ const counts=d?.by_status||{}, max=Math.max(1,...Object.values(counts).map(Number));
+ html+='<div class="grid2"><section class="panel"><div class="panel-head"><h2>Orders by status</h2><span class="meta">All time</span></div>'+(d?statuses.filter(s=>counts[s]).map(s=>'<div class="statusline"><span>'+esc(label(s))+'</span><div class="bar"><i style="width:'+Math.round(counts[s]/max*100)+'%"></i></div><b>'+esc(counts[s])+'</b></div>').join('')||empty('No orders yet.','Orders'):empty('Status totals appear after owner access is connected.','Orders'))+'</section>';
+ html+='<section class="panel"><div class="panel-head"><h2>Recent orders</h2><button class="textbtn" data-tab="Orders">View orders</button></div>'+(d?.recent_orders?.length?d.recent_orders.map(o=>'<div class="minirow"><button class="textbtn" data-act="order" data-id="'+esc(o.order_id)+'">'+esc(o.customer_name)+'<div class="meta">'+esc(o.order_id)+' · '+esc(date(o.created_at))+'</div></button>'+pill(o.status)+'</div>').join(''):empty(d?'No recent orders.':'Recent orders will appear here.','Orders'))+'</section></div>';
+ html+='<section class="panel" style="margin-top:18px"><div class="panel-head"><h2>Low stock</h2><button class="textbtn" data-tab="Stock">Manage stock</button></div>'+(d?.low_stock?.length?d.low_stock.map(v=>'<div class="minirow"><span>'+esc(v.variant_id)+' · '+esc(v.weight_label)+'</span><span class="pill">'+esc(v.stock_qty)+' left</span></div>').join(''):empty(d?'No tracked items at the low-stock threshold.':'Low-stock items will appear here.','Stock'))+'</section>';
+ main.innerHTML=html;
+}
+async function loadOrders(){
+ if(!adapter())throw new Error('Please sign in to load orders.');
+ orders=await request('orders.list',{limit:200,...(filterStatus?{status:filterStatus}:{}),...(filterType?{order_type:filterType}:{})},true);adminReady=true;
+}
+function renderOrders(){
+ main.innerHTML=head('Orders','Review orders and update their progress.')+
+ '<div class="toolbar"><input id="search" type="search" placeholder="Search name, mobile or order ID" aria-label="Search orders" value="'+esc(query)+'"><select id="statusFilter" aria-label="Order status"><option value="">All statuses</option>'+statuses.map(s=>'<option value="'+s+'" '+(filterStatus===s?'selected':'')+'>'+label(s)+'</option>').join('')+'</select><select id="typeFilter" aria-label="Order type"><option value="">All types</option>'+['pickup','delivery'].map(s=>'<option value="'+s+'" '+(filterType===s?'selected':'')+'>'+label(s)+'</option>').join('')+'</select></div><p class="meta">Showing up to 200 latest orders for the selected filters.</p><div id="results" class="stack"></div>';
+ orderResults();
+}
+function orderResults(){
+ const el=document.querySelector('#results');if(!el)return;
+ const list=orders.filter(o=>[o.customer_name,o.customer_mobile,o.order_id].join(' ').toLowerCase().includes(query.toLowerCase()));
+ el.innerHTML=list.map(o=>'<article class="rowcard"><div class="rowtop"><div><h3>'+esc(o.customer_name||'Customer')+'</h3><div class="meta">'+esc(o.order_id)+' · '+esc(date(o.created_at))+'</div></div>'+pill(o.status)+'</div><div class="meta">'+esc(o.customer_mobile)+' · '+esc(label(o.order_type))+' · '+esc(o.slot_label)+'</div><div class="rowtop"><b>'+money(o.grand_total)+'</b><button class="secondary small" data-act="order" data-id="'+esc(o.order_id)+'">Open order</button></div></article>').join('')||empty('No matching orders.','Orders');
+}
+function showDialog(title,body,submit=null,submitLabel='Save'){
+ dialogSubmit=submit;
+ dialogBody.innerHTML='<div class="dialog-head"><h2>'+esc(title)+'</h2><button class="secondary small" type="button" data-act="close" aria-label="Close dialog">Close</button></div><form id="dialogForm">'+body+(submit?'<div class="dialog-foot"><button class="primary" type="submit">'+esc(submitLabel)+'</button></div>':'')+'</form>';
+ if(!dialog.open)dialog.showModal();
+}
+function field(name,title,value='',type='text',extra=''){
+ if(type==='check')return '<label class="checkline full"><input type="checkbox" name="'+esc(name)+'" '+(truth(value)?'checked':'')+'>'+esc(title)+'</label>';
+ if(type==='select')return '';
+ return '<label class="fieldlabel">'+esc(title)+'<input name="'+esc(name)+'" type="'+esc(type)+'" value="'+esc(value)+'" '+extra+'></label>';
+}
+function selectField(name,title,value,options,required=true){
+ return '<label class="fieldlabel">'+esc(title)+'<select name="'+esc(name)+'" '+(required?'required':'')+'>'+options.map(([v,t])=>'<option value="'+esc(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+esc(t)+'</option>').join('')+'</select></label>';
+}
+function formGrid(fields){return '<div class="formgrid">'+fields.join('')+'</div>'}
+function detailItem(k,v){return '<div><b>'+esc(k)+'</b><span>'+esc(v===null||v===undefined||v===''?'—':v)+'</span></div>'}
+async function openOrder(id){
+ const o=await request('orders.get',{order_id:id},true);
+ let summary=orders.find(x=>String(x.order_id)===String(id));
+ if(!summary){const recent=await request('orders.list',{limit:200},true);summary=recent.find(x=>String(x.order_id)===String(id))||{}}
+ const allowed=(flow[o.status]||[]).filter(s=>!(o.order_type==='pickup'&&['out_for_delivery','delivered'].includes(s))&&!(o.order_type==='delivery'&&['ready_for_pickup','picked_up'].includes(s)));
+ let body='<div class="detail-grid">'+detailItem('Order',o.order_id)+detailItem('Status',label(o.status))+detailItem('Customer',o.customer_name||summary.customer_name)+detailItem('Mobile',o.customer_mobile||summary.customer_mobile)+detailItem('Placed',date(o.created_at))+detailItem('Type',label(o.order_type))+detailItem('Slot',o.slot_label)+detailItem('Payment',o.pay_mode)+detailItem('Address',o.address)+detailItem('Map',o.maps)+detailItem('Note',o.note)+'</div><hr class="divider"><h3>Items</h3>';
+ body+=(o.items||[]).map(i=>'<div class="minirow"><span>'+esc(i.product_name)+' · '+esc(i.weight_label)+' × '+esc(i.qty)+(i.is_free?' (Free)':'')+'<div class="meta">'+money(i.unit_price)+' each · MRP '+money(i.unit_mrp)+'</div></span><b>'+money(i.line_total)+'</b></div>').join('');
+ if(/^https?:\/\//i.test(String(o.maps||'')))body+='<p><a class="secondary" href="'+esc(o.maps)+'" target="_blank" rel="noopener noreferrer">Open map</a></p>';
+ body+='<div class="minirow"><span>Product total</span><b>'+money(o.product_total)+'</b></div><div class="minirow"><span>Delivery fee</span><b>'+money(o.delivery_fee)+'</b></div><div class="minirow"><span>Grand total</span><b>'+money(o.grand_total)+'</b></div>';
+ if(o.cancel_reason)body+=notice('Cancellation reason: '+o.cancel_reason);
+ body+='<h3>Status history</h3>'+(o.status_log||[]).map(l=>'<div class="minirow"><span>'+esc(label(l.to_status))+' · '+esc(date(l.changed_at))+(l.note?'<div class="meta">'+esc(l.note)+'</div>':'')+'</span></div>').join('');
+ if(allowed.length)body+='<div class="actions"><button type="button" class="primary" data-act="status" data-id="'+esc(id)+'">Update status</button></div>';
+ showDialog('Order details',body);currentOrder=o;
+}
+let currentOrder=null;
+function statusDialog(){
+ const o=currentOrder;if(!o)return;
+ const allowed=(flow[o.status]||[]).filter(s=>!(o.order_type==='pickup'&&s==='out_for_delivery')&&!(o.order_type==='delivery'&&s==='ready_for_pickup'));
+ const body=formGrid([selectField('status','New status',allowed[0],allowed.map(s=>[s,label(s)])),field('cancel_reason','Cancellation reason','','text','maxlength="300"'),field('note','Status note','','text','maxlength="300"')]);
+ showDialog('Update order status',body,async f=>{
+  if(f.status==='cancelled'&&!f.cancel_reason.trim())throw new Error('Enter a cancellation reason.');
+  if(!confirmAction('Change this order to '+label(f.status)+'?'))return false;
+  await request('orders.updateStatus',{order_id:o.order_id,...f},true);toast('Order status updated.');await navigate(tab,moduleName);
+ },'Confirm update');
+}
+
+function allVariants(){return (catalog?.products||[]).flatMap(p=>(p.variants||[]).map(v=>({...v,product:p})))}
+function productThumb(p){
+ const u=String(p.image_url||'');
+ return /^https:\/\//i.test(u)?'<img class="thumb" alt="" src="'+esc(u)+'" loading="lazy">':'<span class="thumb">'+icon('leaf')+'</span>';
+}
+function renderCatalogPage(){
+ if(tab==='Category'){renderCategories();return}
+ const stock=tab==='Stock';
+ main.innerHTML=head(tab,stock?'Manage quantities and shop visibility independently.':'Review each weight and update its pricing.')+
+ '<div class="toolbar"><input id="search" type="search" placeholder="Search product or item code" aria-label="Search products" value="'+esc(query)+'">'+(stock?'<button class="secondary" data-act="restore">Show by item code</button><button class="secondary" data-act="free">Free products</button>':'')+'</div>'+
+ notice(stock?'The customer catalog only exposes visible variants. Exact stock quantities are not included.':'The customer catalog provides the current selling price. Special-price dates and inactive offers are not available in this view.',true)+
+ '<div id="results" class="stack"></div>';
+ variantResults();
+}
+function variantResults(){
+ const el=document.querySelector('#results');if(!el)return;
+ const list=allVariants().filter(v=>[v.product.name,v.variant_id,v.weight_label].join(' ').toLowerCase().includes(query.toLowerCase()));
+ el.innerHTML=list.slice(0,100).map(v=>{
+  const p=v.product,id=esc(v.variant_id);
+  let content='<article class="rowcard"><div class="identity">'+productThumb(p)+'<div><h3 style="margin:0">'+esc(p.name)+'</h3><div class="meta">'+esc(v.weight_label)+' · '+id+'</div></div></div>';
+  if(tab==='Stock')content+='<div class="variant"><span class="pill '+(v.in_stock?'':'muted')+'">'+(v.in_stock?'In stock':'Out of stock')+'</span><div class="actions"><button class="secondary small" data-act="quantity" data-id="'+id+'">Set quantity</button><button class="secondary small" data-act="stockToggle" data-id="'+id+'">Stock Mein Hai: '+(v.in_stock?'ON':'OFF')+'</button><button class="secondary small" data-act="visibility" data-id="'+id+'">Shop Par Dikhayein: ON</button></div></div>';
+  else content+='<div class="variant"><div><b>MRP '+money(v.mrp)+'</b><div class="meta">'+(v.effective_price<v.mrp?'Active special price '+money(v.effective_price):'Current price '+money(v.effective_price))+' · Save '+money(v.discount_rs)+' ('+esc(v.discount_pct)+'%)</div></div><button class="secondary small" data-act="price" data-id="'+id+'">Edit price</button></div>';
+  return content+'</article>';
+ }).join('')||empty('No matching visible products.','search');
+ if(list.length>100)el.innerHTML+='<p class="meta">Showing 100 of '+list.length+' matches. Refine your search.</p>';
+}
+function findVariant(id){return allVariants().find(v=>String(v.variant_id)===String(id))}
+async function refreshCatalog(){
+ try{await loadCatalog();if(['Stock','Prices','Category'].includes(tab))renderCatalogPage();else if(tab==='More')renderMore()}
+ catch(e){toast('Changes may be saved. Reload the catalog to see the latest data.',true)}
+}
+function quantityDialog(id){
+ const v=findVariant(id);if(!v||!canWrite())return;
+ showDialog('Stock quantity','<p>'+esc(v.product.name)+' · '+esc(v.weight_label)+'</p>'+notice('The current quantity is not included in the catalog response. Enter a replacement quantity, or explicitly choose untracked stock.',true)+
+ formGrid([field('qty','New quantity','','number','min="0" step="1"'),field('untracked','Stock is not tracked',false,'check')]),async f=>{
+  if(!f.untracked&&f.qty==='')throw new Error('Enter a quantity or choose untracked stock.');
+  if(!confirmAction('Update stock quantity for '+v.product.name+'?'))return false;
+  await request('stock.update',{items:[{variant_id:id,stock_qty:f.untracked?'':Number(f.qty)}]},true);toast('Stock quantity updated.');await refreshCatalog();
+ });
+}
+function stockToggle(id){
+ const v=findVariant(id);if(!v||!canWrite())return;
+ if(!v.in_stock){quantityDialog(id);return}
+ showDialog('Mark out of stock',notice('This sets the tracked quantity to zero. The previous quantity is not available in the catalog.',true)+'<p>'+esc(v.product.name)+' · '+esc(v.weight_label)+'</p>',async()=>{
+  if(!confirmAction('Set stock quantity to zero?'))return false;
+  await request('stock.update',{items:[{variant_id:id,stock_qty:0}]},true);toast('Item marked out of stock.');await refreshCatalog();
+ },'Set to zero');
+}
+function visibilityDialog(id){
+ const v=findVariant(id);if(!v||!canWrite())return;
+ showDialog('Hide from shop',notice('Hidden variants disappear from the customer catalog. Keep the item code to restore it using the variant editor.',true)+'<p>'+esc(v.product.name)+' · '+esc(v.weight_label)+' · '+esc(id)+'</p>',async()=>{
+  if(!confirmAction('Hide this variant from the shop? Stock will stay unchanged.'))return false;
+  await request('visibility.update',{items:[{variant_id:id,is_visible:false}]},true);toast('Variant hidden.');await refreshCatalog();
+ },'Hide from shop');
+}
+function priceDialog(id){
+ const v=findVariant(id);if(!v||!canWrite())return;
+ showDialog('Edit price','<p>'+esc(v.product.name)+' · '+esc(v.weight_label)+'</p>'+notice('Existing special-price settings are not returned. Leave “Replace special price” off to preserve them.',true)+
+ formGrid([field('mrp','MRP (₹)',v.mrp,'number','required min="0.01" step="0.01"'),field('replace','Replace special price and dates',false,'check'),
+ field('special','Special price (₹)','','number','min="0.01" step="0.01"'),field('from','Start date','','date'),field('to','End date','','date')])+
+ '<p id="saving" class="meta">Enter a special price to preview savings.</p><p class="meta">When replacing, a blank special price clears the offer. Dates use India time.</p>',async f=>{
+  const mrp=Number(f.mrp);if(!Number.isFinite(mrp)||mrp<=0)throw new Error('Enter a valid MRP.');
+  const patch={variant_id:id,mrp};
+  if(f.replace){
+   if(f.special!==''&&(!(Number(f.special)>0)||Number(f.special)>=mrp))throw new Error('Special price must be below MRP.');
+   if(f.from&&f.to&&f.from>f.to)throw new Error('End date must follow start date.');
+   Object.assign(patch,{special_price:f.special===''?'':Number(f.special),special_from:f.from?f.from+'T00:00:00+05:30':'',special_to:f.to?f.to+'T23:59:59+05:30':''});
+  }
+  if(!confirmAction('Save price changes for '+v.product.name+'?'))return false;
+  await request('prices.update',{items:[patch]},true);toast('Price updated.');await refreshCatalog();
+ });
+}
+function renderCategories(){
+ const cats=catalog?.categories||[],mains=cats.filter(c=>!c.parent_id).sort((a,b)=>a.sort_order-b.sort_order);
+ main.innerHTML=head('Category','Organize the shop’s categories and subcategories.')+
+ '<div class="toolbar"><button class="primary" data-act="categoryNew">Add category</button></div>'+
+ notice('Only active categories are returned by the catalog API. Reordering uses the visible category IDs.',true)+
+ '<div class="stack">'+(mains.map((c,i)=>'<article class="rowcard"><div class="identity">'+productThumb(c)+'<div><h3 style="margin:0">'+esc(c.name_en)+'</h3><div class="meta">Main category · '+esc(c.category_id)+'</div></div></div><div class="actions"><button class="secondary small" data-act="categoryEdit" data-id="'+esc(c.category_id)+'">Edit</button><button class="secondary small" data-act="categoryNew" data-id="'+esc(c.category_id)+'">Add subcategory</button><button class="secondary small" data-act="move" data-id="'+esc(c.category_id)+'" data-dir="-1" '+(i===0?'disabled':'')+'>Move up</button><button class="secondary small" data-act="move" data-id="'+esc(c.category_id)+'" data-dir="1" '+(i===mains.length-1?'disabled':'')+'>Move down</button></div>'+
+ cats.filter(s=>s.parent_id===c.category_id).sort((a,b)=>a.sort_order-b.sort_order).map((s,j,arr)=>'<div class="minirow"><span>'+esc(s.name_en)+'<div class="meta">'+esc(s.category_id)+'</div></span><div class="actions"><button class="secondary small" data-act="categoryEdit" data-id="'+esc(s.category_id)+'">Edit</button><button class="secondary small" data-act="move" data-id="'+esc(s.category_id)+'" data-dir="-1" '+(j===0?'disabled':'')+'>Move up</button><button class="secondary small" data-act="move" data-id="'+esc(s.category_id)+'" data-dir="1" '+(j===arr.length-1?'disabled':'')+'>Move down</button></div></div>').join('')+'</article>').join('')||empty('No active categories.','Category'))+'</div>';
+}
+function categoryDialog(id,parent){
+ if(!canWrite())return;
+ const c=(catalog.categories||[]).find(x=>x.category_id===id)||{};
+ showDialog(id?'Edit category':parent?'Add subcategory':'Add category',formGrid([
+ field('name_en','Name (English)',c.name_en||'','text','required maxlength="200"'),field('name_hi','Name (Hindi)',c.name_hi||''),
+ field('name_mr','Name (Marathi)',c.name_mr||''),field('image_url','Hosted image URL',c.image_url||'','url','maxlength="200"'),
+ field('active','Active',true,'check')]),async f=>{
+  const d={name_en:f.name_en,name_hi:f.name_hi,name_mr:f.name_mr,image_url:f.image_url,is_active:!!f.active};
+  if(id)d.category_id=id;else if(parent)d.parent_id=parent;
+  if(!f.active&&!confirmAction('Deactivate this category? It will disappear from the catalog.'))return false;
+  await request('categories.upsert',d,true);toast('Category saved.');await refreshCatalog();
+ });
+}
+async function moveCategory(id,dir){
+ if(!canWrite())return;
+ const cats=catalog.categories||[],c=cats.find(x=>x.category_id===id);if(!c)return;
+ const siblings=cats.filter(x=>(x.parent_id||'')===(c.parent_id||'')).sort((a,b)=>a.sort_order-b.sort_order);
+ const i=siblings.findIndex(x=>x.category_id===id),j=i+dir;if(j<0||j>=siblings.length)return;
+ [siblings[i],siblings[j]]=[siblings[j],siblings[i]];
+ const ids=siblings.map(x=>x.category_id),known=new Set(cats.map(x=>x.category_id));
+ if(new Set(ids).size!==ids.length||ids.some(x=>!known.has(x)))throw new Error('Category IDs changed. Reload before reordering.');
+ if(!confirmAction('Save this category order?'))return;
+ await request('categories.reorder',{order:ids},true);toast('Category order saved.');await refreshCatalog();
+}
+function freeDialog(){
+ if(!canWrite())return;
+ const opts=allVariants().map(v=>[v.variant_id,v.product.name+' · '+v.weight_label+' · '+v.variant_id]);
+ const rules=(catalog.products||[]).flatMap(p=>p.free_rules||[]);
+ showDialog('Free products',notice('Existing active offers are shown below. The catalog does not return offer IDs, so existing offers cannot be edited here.',true)+
+ rules.map(r=>'<div class="minirow"><span>'+esc(r.trigger_variant_id)+' → '+esc(r.free_variant_id)+'</span><b>'+esc(r.free_qty)+' free / '+esc(r.min_trigger_qty)+'</b></div>').join('')+
+ '<h3>Add an offer</h3>'+formGrid([selectField('trigger','Paid variant','',[['','Choose variant'],...opts]),selectField('free','Free variant','',[['','Choose variant'],...opts]),field('qty','Free quantity',1,'number','required min="1" step="1"'),field('min','Minimum paid quantity',1,'number','required min="1" step="1"'),field('active','Active',true,'check')]),async f=>{
+  if(!confirmAction('Create this free-product offer?'))return false;
+  await request('freeProducts.upsert',{trigger_variant_id:f.trigger,free_variant_id:f.free,free_qty:Number(f.qty),min_trigger_qty:Number(f.min),is_active:!!f.active},true);toast('Offer created.');await refreshCatalog();
+ });
+}
+
+function renderMore(){
+ if(!moduleName){
+  const modules=[['Products','Products, weights and item codes','Stock'],['Banners','Shop banners and links','image'],['Shop','Store details and availability','settings'],['Data','Exports and backup information','box'],['Connect','Connection and account status','link'],['Security','Change password and sign out','lock']];
+  main.innerHTML=head('More','Store tools and settings.')+'<div class="stack">'+modules.map(([n,d,i])=>'<button class="module" data-module="'+n+'"><span class="iconbox">'+icon(i)+'</span><span><h3>'+n+'</h3><div class="meta">'+d+'</div></span><span class="chev">'+icon('chevron')+'</span></button>').join('')+'</div>';return;
+ }
+ const back='<button class="textbtn back" data-module="">← Back to More</button>';
+ if(moduleName==='Products'){
+  main.innerHTML=back+head('Products','Manage products and their individual weights.')+
+  '<div class="toolbar"><input id="search" type="search" aria-label="Search products" placeholder="Search name or item code" value="'+esc(query)+'"><button class="primary" data-act="productNew">Add product</button></div>'+
+  ''+'<div id="results" class="stack"></div>';productResults();return;
+ }
+ if(moduleName==='Banners'){
+  main.innerHTML=back+head('Banners','Manage the banners shown in the customer portal.')+
+  '<div class="toolbar"><button class="primary" data-act="bannerNew">Add banner</button></div>'+
+  notice('Only currently active banners are returned by the catalog. Hosted image URLs are supported.',true)+
+  '<div class="stack">'+((catalog?.banners||[]).map(b=>'<article class="rowcard"><div class="identity">'+productThumb(b)+'<div><h3 style="margin:0">'+esc(b.title||b.banner_id)+'</h3><div class="meta">'+esc(b.link_type)+' · '+esc(b.link_target)+'</div></div></div><button class="secondary" data-act="bannerEdit" data-id="'+esc(b.banner_id)+'">Edit banner</button></article>').join('')||empty('No currently active banners.','image'))+'</div>';return;
+ }
+ if(moduleName==='Shop'){
+  if(!settings){main.innerHTML=back+notice('Store settings are unavailable.',true)+'<button class="primary" data-act="reload">Try again</button>';return}
+  main.innerHTML=back+head('Shop','Review the current store settings.')+'<section class="panel"><div class="detail-grid">'+
+  Object.entries(settings).map(([k,v])=>detailItem(label(k),typeof v==='boolean'?(v?'On':'Off'):v)).join('')+'</div><div class="dialog-foot"><button class="primary" data-act="shop">Edit shop settings</button></div></section>';return;
+ }
+ if(moduleName==='Data'){
+  main.innerHTML=back+head('Data','Download available store information.')+
+  '<section class="panel"><h2>Exports</h2><p class="subtle">Downloads contain the records available through the current APIs. The order export is limited to the latest 200 summaries.</p><div class="actions" style="margin-top:15px"><button class="secondary" data-act="exportCatalog">Download visible catalog</button><button class="secondary" data-act="exportOrders">Download order summaries</button></div></section>'+
+  '<section class="panel" style="margin-top:16px"><h2>Backups</h2><p class="subtle">For a complete backup, use the existing Google Sheet’s download or version history in Google Sheets. This app does not delete or archive orders.</p><button class="textbtn" data-tab="Orders">Open order history</button></section>';return;
+ }
+ if(moduleName==='Security'){
+  main.innerHTML=back+head('Security','Protect the admin app and manage this device’s sign-in.')+
+  '<section class="panel"><h2>Password</h2><p class="subtle">Changing the password signs out every other device that is using this admin app.</p><div class="dialog-foot"><button class="primary" data-act="password">Change password</button></div></section>'+
+  '<section class="panel" style="margin-top:16px"><h2>This device</h2><p class="subtle">Sign out when you are done, especially on a shared phone.</p><div class="dialog-foot"><button class="secondary" data-act="signout">Sign out</button></div></section>';return;
+ }
+ if(moduleName==='Connect'){
+  main.innerHTML=back+head('Connect','Store connection information.')+'<section class="panel"><div class="detail-grid">'+detailItem('Backend',connected?'Connected':'Unavailable')+detailItem('Last successful response',lastCheck?date(lastCheck):'None')+detailItem('Store',settings?.store_name)+detailItem('Signed in',adapter()?'Yes':'No')+'</div><div class="dialog-foot"><button class="secondary" data-act="check">Check connection</button></div></section>';return;
+ }
+}
+function productResults(){
+ const el=document.querySelector('#results');if(!el)return;
+ const list=(catalog?.products||[]).filter(p=>[p.name,...(p.variants||[]).map(v=>v.variant_id)].join(' ').toLowerCase().includes(query.toLowerCase()));
+ el.innerHTML=list.slice(0,100).map(p=>'<article class="rowcard"><div class="rowtop"><div class="identity">'+productThumb(p)+'<div><h3 style="margin:0">'+esc(p.name)+'</h3><div class="meta">'+esc(p.product_id)+'</div></div></div><button class="secondary small" data-act="productEdit" data-id="'+esc(p.product_id)+'">Edit</button></div>'+
+ (p.variants||[]).map(v=>'<div class="minirow"><span>'+esc(v.weight_label)+' · '+esc(v.variant_id)+'</span><button class="secondary small" data-act="variantEdit" data-id="'+esc(v.variant_id)+'">Edit weight</button></div>').join('')+
+ '<button class="secondary small" data-act="variantNew" data-id="'+esc(p.product_id)+'">Add weight</button></article>').join('')||empty('No matching products.','search');
+ if(list.length>100)el.innerHTML+='<p class="meta">Showing 100 of '+list.length+' matches. Refine your search.</p>';
+}
+function productDialog(id){
+ if(!canWrite())return;
+ const p=(catalog?.products||[]).find(x=>x.product_id===id)||{};
+ const cats=(catalog?.categories||[]).filter(c=>c.parent_id);
+ let savedId=id||'';
+ const fields=[
+ field('name','Product name',p.name||'','text','required maxlength="200"'),
+ selectField('category','Subcategory',p.category_id||'',[['','Choose subcategory'],...cats.map(c=>[c.category_id,c.name_en])]),
+ field('image_url','Hosted image URL',p.image_url||'','url','maxlength="300"'),field('active','Active',true,'check')
+ ];
+ if(!id)fields.push(field('code','First item code','','text','required maxlength="40"'),
+ field('weight','First weight label','','text','required maxlength="120"'),
+ field('mrp','First MRP (₹)','','number','required min="0.01" step="0.01"'));
+ showDialog(id?'Edit product':'Add product',formGrid(fields),async f=>{
+  if(!id&&findVariant(f.code))throw new Error('That item code already appears in the catalog.');
+  if(!f.active&&!confirmAction('Deactivate this product?'))return false;
+  const d={name:f.name,category_id:f.category,image_url:f.image_url,is_active:!!f.active};if(savedId)d.product_id=savedId;
+  if(!confirmAction('Save this product?'))return false;
+  const saved=await request('products.upsert',d,true);savedId=saved.product_id;
+  if(!id){
+   try{await request('variants.upsert',{variant_id:f.code,product_id:savedId,weight_label:f.weight,mrp:Number(f.mrp),is_visible:true},true)}
+   catch(e){throw new Error('Product '+savedId+' was saved, but its first weight could not be saved. '+e.message)}
+  }
+  toast('Product saved.');await refreshCatalog();
+ });
+}
+function variantDialog(id,productId){
+ if(!canWrite())return;
+ const v=id?findVariant(id):null,p=v?.product||(catalog?.products||[]).find(x=>x.product_id===productId);
+ if(!p)return;
+ const fields=[field('code','Item code',v?.variant_id||'','text',v?'required readonly':'required maxlength="40"'),
+ field('weight','Weight label',v?.weight_label||'','text','required maxlength="120"'),field('mrp','MRP (₹)',v?.mrp||'','number','required min="0.01" step="0.01"')];
+ if(!v)fields.push(field('visible','Show in shop',true,'check'));
+ showDialog(v?'Edit weight':'Add weight','<p>'+esc(p.name)+'</p>'+(!v?notice('Use a new item code. Existing hidden codes cannot be checked from the catalog.',true):'')+formGrid(fields),async f=>{
+  if(!v&&findVariant(f.code))throw new Error('That item code already appears in the catalog.');
+  if(!confirmAction('Save this variant? Item codes identify historical order items.'))return false;
+  const d={variant_id:f.code,product_id:p.product_id,weight_label:f.weight,mrp:Number(f.mrp)};
+  if(!v)d.is_visible=!!f.visible;
+  await request('variants.upsert',d,true);toast('Variant saved.');await refreshCatalog();
+ });
+}
+function bannerDialog(id){
+ if(!canWrite())return;
+ const b=(catalog?.banners||[]).find(x=>x.banner_id===id)||{};
+ showDialog(id?'Edit banner':'Add banner',formGrid([
+ field('title','Title',b.title||''),field('image_url','Hosted image URL',b.image_url||'','url','required maxlength="300"'),
+ selectField('link_type','Link type',b.link_type||'none',[['none','None'],['category','Category'],['product','Product'],['url','Website']],false),
+ field('link_target','Link target',b.link_target||''),field('sort_order','Display order','','number','min="0" step="1"'),
+ field('active','Active',true,'check'),field('replaceDates','Set or replace dates',false,'check'),
+ field('starts','Start date','','date'),field('ends','End date','','date')]),
+ async f=>{
+  if(f.starts&&f.ends&&f.starts>f.ends)throw new Error('End date must follow start date.');
+  const d={title:f.title,image_url:f.image_url,link_type:f.link_type,link_target:f.link_target,is_active:!!f.active};
+  if(id)d.banner_id=id;if(f.sort_order!=='')d.sort_order=Number(f.sort_order);
+  if(f.replaceDates){d.starts_at=f.starts?f.starts+'T00:00:00+05:30':'';d.ends_at=f.ends?f.ends+'T23:59:59+05:30':''}
+  if(!confirmAction('Save this banner?'))return false;
+  await request('banners.upsert',d,true);toast('Banner saved.');await refreshCatalog();
+ });
+}
+function shopDialog(){
+ if(!canWrite()||!settings)return;
+ const original={...settings};
+ showDialog('Edit shop settings',formGrid([
+ field('store_name','Store name',settings.store_name,'text','required'),
+ field('store_phone','Store phone',settings.store_phone,'tel'),field('whatsapp','WhatsApp number',settings.whatsapp,'tel'),
+ field('store_address','Store address',settings.store_address),field('map_url','Google Maps link',settings.map_url,'url'),
+ field('delivery_min','Minimum delivery order (₹)',settings.delivery_min,'number','required min="0" step="0.01"'),
+ field('delivery_charge','Delivery charge (₹)',settings.delivery_charge,'number','required min="0" step="0.01"'),
+ field('shop_hours','Shop hours (shown to customers)',settings.shop_hours),field('open_hour','Opening hour for pickup slots (0–23)',settings.open_hour,'number','required min="0" max="23" step="1"'),field('close_hour','Closing hour for pickup slots (1–24)',settings.close_hour,'number','required min="1" max="24" step="1"'),field('upi_id','UPI ID (for pay-now orders)',settings.upi_id||''),field('delivery_enabled','Home delivery enabled',settings.delivery_enabled,'check'),
+ field('pickup_enabled','Pickup enabled',settings.pickup_enabled,'check')]),async f=>{
+  f.delivery_enabled=!!f.delivery_enabled;f.pickup_enabled=!!f.pickup_enabled;
+  const changed={};Object.keys(f).forEach(k=>{if(String(f[k])!==String(original[k]))changed[k]=['delivery_min','delivery_charge','open_hour','close_hour'].includes(k)?Number(f[k]):f[k]});
+  if(!Object.keys(changed).length){toast('No changes to save.');return}
+  if(!confirmAction('Save the changed store settings? These affect customers.'))return false;
+  settings=await request('settings.update',changed,true);toast('Shop settings saved.');renderMore();
+ });
+}
+async function exportData(kind){
+ let data;
+ if(kind==='catalog'){if(!catalog)await loadCatalog();data=catalog}
+ else{if(!adapter())throw new Error('Please sign in to export orders.');data=await request('orders.list',{limit:200},true)}
+ const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob);
+ const a=document.createElement('a');a.href=url;a.download='patanjali-'+kind+'-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Download prepared.');
+}
+async function deliveryDialog(){
+ if(!canWrite()||!settings)return;
+ const next=!settings.delivery_enabled;
+ showDialog('Home delivery',notice(next?'Turn on home delivery using the existing minimum and charge?':'Turn off home delivery? Customers can still use pickup if it is enabled.',true),async()=>{
+  if(!confirmAction('Confirm delivery setting change?'))return false;
+  settings=await request('settings.update',{delivery_enabled:next},true);toast('Delivery setting updated.');await navigate('Home');
+ },next?'Turn on':'Turn off');
+}
+function passwordDialog(){
+ if(!canWrite())return;
+ showDialog('Change password',
+  formGrid([field('old_password','Current password','','password','required autocomplete="current-password" maxlength="200"'),
+            field('new_password','New password (at least 8 characters)','','password','required minlength="8" autocomplete="new-password" maxlength="200"'),
+            field('confirm_password','Confirm new password','','password','required minlength="8" autocomplete="new-password" maxlength="200"')]),
+  async f=>{
+   if(f.new_password.length<8)throw new Error('New password must be at least 8 characters.');
+   if(f.new_password!==f.confirm_password)throw new Error('New password and confirmation do not match.');
+   if(f.new_password===f.old_password)throw new Error('New password must be different from the current one.');
+   const r=await request('admin.changePassword',{old_password:f.old_password,new_password:f.new_password,confirm_password:f.confirm_password},true);
+   saveSession(r.token,r.expires_at,session&&session.k);
+   toast('Password changed. Other devices have been signed out.');
+  },'Change password');
+}
+async function signOut(){
+ if(!confirmAction('Sign out of the admin app on this device?'))return;
+ clearSession();resetState();showGate('You have been signed out.',false);
+}
+function restoreVisibility(){
+ if(!canWrite())return;
+ showDialog('Show variant by item code',notice('Enter the existing item code to make it visible. Stock quantity will remain unchanged.',true)+formGrid([field('code','Item code','','text','required maxlength="40"')]),async f=>{
+  if(!confirmAction('Show this item in the shop?'))return false;
+  await request('visibility.update',{items:[{variant_id:f.code,is_visible:true}]},true);toast('Variant shown in shop.');await refreshCatalog();
+ });
+}
+
+let busy=false;
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.tab){await navigate(b.dataset.tab);window.scrollTo(0,0);return}
+ if(Object.prototype.hasOwnProperty.call(b.dataset,'module')){await navigate('More',b.dataset.module);window.scrollTo(0,0);return}
+ const act=b.dataset.act,id=b.dataset.id||'';if(!act)return;
+ if(act==='close'){dialog.close();return}
+ if(busy)return;
+ busy=true;b.disabled=true;
+ try{
+  switch(act){
+   case 'reload': await navigate(tab,moduleName);break;
+   case 'check': await publicLoad();if(adapter()){await request('dashboard.get',{},true);adminReady=true}renderMore();toast(connected?'Connection checked.':'Connection unavailable.',!connected);break;
+   case 'delivery': deliveryDialog();break;
+   case 'order': await openOrder(id);break;
+   case 'status': statusDialog();break;
+   case 'quantity': quantityDialog(id);break;
+   case 'stockToggle': stockToggle(id);break;
+   case 'visibility': visibilityDialog(id);break;
+   case 'restore': restoreVisibility();break;
+   case 'price': priceDialog(id);break;
+   case 'free': freeDialog();break;
+   case 'categoryNew': categoryDialog('',id);break;
+   case 'categoryEdit': categoryDialog(id,'');break;
+   case 'move': await moveCategory(id,Number(b.dataset.dir));break;
+   case 'productNew': productDialog('');break;
+   case 'productEdit': productDialog(id);break;
+   case 'variantNew': variantDialog('',id);break;
+   case 'variantEdit': variantDialog(id,'');break;
+   case 'bannerNew': bannerDialog('');break;
+   case 'bannerEdit': bannerDialog(id);break;
+   case 'shop': shopDialog();break;
+   case 'password': passwordDialog();break;
+   case 'signout': await signOut();break;
+   case 'exportCatalog': await exportData('catalog');break;
+   case 'exportOrders': await exportData('orders');break;
+  }
+ }catch(err){toast(err.message||'Operation failed.',true)}
+ finally{busy=false;b.disabled=false}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='search'){query=e.target.value;if(tab==='Orders')orderResults();else if(tab==='More')productResults();else variantResults()}
+ if(dialog.open&&['mrp','special'].includes(e.target.name)){
+  const f=document.querySelector('#dialogForm'),out=document.querySelector('#saving');if(!f||!out)return;
+  const m=Number(f.elements.mrp.value),s=Number(f.elements.special.value);
+  out.textContent=m>s&&s>0?'You save '+money(m-s)+' · '+((m-s)/m*100).toFixed(1)+'%':'Enter a special price below MRP to preview savings.';
+ }
+});
+document.addEventListener('change',async e=>{
+ if(e.target.id==='statusFilter'||e.target.id==='typeFilter'){
+  filterStatus=document.querySelector('#statusFilter').value;filterType=document.querySelector('#typeFilter').value;
+  const g=++generation;
+  try{await loadOrders();if(g===generation&&tab==='Orders')orderResults()}catch(err){toast(err.message,true)}
+ }
+});
+document.addEventListener('submit',async e=>{
+ if(e.target.id!=='dialogForm')return;e.preventDefault();
+ if(!dialogSubmit||busy)return;
+ const form=e.target,submit=form.querySelector('[type=submit]'),f=Object.fromEntries(new FormData(form).entries());
+ form.querySelectorAll('input[type=checkbox]').forEach(x=>f[x.name]=x.checked);
+ let error=form.querySelector('.formerror');if(error)error.remove();
+ busy=true;submit.disabled=true;
+ try{const result=await dialogSubmit(f);if(result!==false&&dialog.open)dialog.close()}
+ catch(err){error=document.createElement('p');error.className='notice warn formerror';error.setAttribute('role','alert');error.textContent=err.message||'Could not save changes.';form.prepend(error)}
+ finally{busy=false;submit.disabled=false}
+});
+dialog.addEventListener('close',()=>{dialogSubmit=null});
+document.querySelector('#connection').addEventListener('click',()=>navigate('More','Connect'));
+document.querySelector('#gateShow').addEventListener('change',e=>{document.querySelector('#gatePw').type=e.target.checked?'text':'password'});
+document.querySelector('#gateForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const btn=document.querySelector('#gateBtn'),pw=document.querySelector('#gatePw'),keep=document.querySelector('#gateKeep').checked;
+ if(!pw.value||btn.disabled)return;
+ btn.disabled=true;btn.textContent='Checking…';
+ try{
+  const r=await publicRequest('admin.login',{password:pw.value});
+  if(!r||!r.ok)throw new Error(r?.error?.message||'Sign-in failed. Please try again.');
+  saveSession(r.data.token,r.data.expires_at,keep);
+  pw.value='';pw.type='password';document.querySelector('#gateShow').checked=false;
+  hideGate();resetState();connected=true;connectionUI();await navigate('Home');
+ }catch(err){
+  const m=document.querySelector('#gateMsg');m.textContent=err.message||'Sign-in failed.';m.className='notice warn';m.hidden=false;pw.select();
+ }finally{btn.disabled=false;btn.textContent='Sign in'}
+});
+async function start(){
+ nav();session=loadSession();
+ if(!session){showGate();return}
+ try{                                    /* confirm the saved session is still valid before showing anything */
+  const r=await publicRequest('admin.verify',{},session.token);
+  if(r&&r.ok){hideGate();connected=true;connectionUI();await navigate('Home');return}
+  clearSession();showGate(r&&r.error&&r.error.code==='UNAUTHORIZED'?'Your session has ended. Please sign in again.':null);
+ }catch(e){showGate('Could not reach the store. Check your internet connection, then sign in again.')}
+}
+// Startup follows the management extensions.
+
+
+
+
+
+</script>
+<footer class="credit-footer"><scalevibe-badge look="sticker"></scalevibe-badge></footer>
+<script>
+
+/*!
+ * ScaleVibe credit badge  <scalevibe-badge>
+ * "This app was made by ScaleVibe. Want Yours? Tap here."
+ * Opens https://scale-vibe.github.io/Website/ in a new tab.
+ *
+ * Usage (any stack, no dependencies, styles are isolated in Shadow DOM):
+ *   load this file with a script tag, then place the scalevibe-badge tag where you want it.
+ *
+ * Options (all optional):
+ *   size="compact" smaller footer version
+ *   align="start" | "center" (default) | "end"
+ *   look="sticker"
+ *
+ * Auto-insert at the end of <body> without writing the tag:
+ *   add the attribute data-auto to the script tag.
+ */
+(function () {
+  if (typeof window === 'undefined' || !window.customElements) return;
+  if (window.customElements.get('scalevibe-badge')) return;
+
+  var LINK = 'https://scale-vibe.github.io/Website/';
+
+  var COMMON = `
+    :host { display: block; contain: layout style; }
+    * { box-sizing: border-box; }
+    .wrap { display: flex; justify-content: center; padding: 12px 16px; }
+    :host([align="start"]) .wrap { justify-content: flex-start; }
+    :host([align="end"]) .wrap { justify-content: flex-end; }
+    a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+    a:focus-visible { outline: 3px solid #5b9bff; outline-offset: 4px; }
+    :host(:not([data-live])) * { animation-play-state: paused; }
+`;
+  var STICKER_CSS = `
+    :host { --u: 1; }
+    :host([size="compact"]) { --u: .8; }
+    .st {
+      position: relative; isolation: isolate; display: flex; align-items: center;
+      gap: calc(14px * var(--u)); width: 100%; max-width: 430px; min-height: 44px;
+      padding: calc(12px * var(--u)) calc(14px * var(--u));
+      background: #fff4dc; border: 2.5px solid #111; border-radius: 20px;
+      box-shadow: 5px 5px 0 #111; color: #111; text-align: left;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Devanagari", sans-serif;
+      transition: transform .16s cubic-bezier(.3,1.6,.5,1), box-shadow .16s ease;
+    }
+    .root:not(.in) .st { opacity: 0; }
+    .in .st { animation: stIn .8s cubic-bezier(.2,1.2,.3,1) backwards; }
+    @keyframes stIn { from { opacity: 0; transform: translate(-10px, 16px) rotate(-3deg) scale(.95); } }
+    .st:hover { transform: translate(-2px, -2px) rotate(-.4deg); box-shadow: 7px 7px 0 #111; }
+    .st:active { transform: translate(4px, 4px); box-shadow: 1px 1px 0 #111; transition-duration: .06s; }
+
+    .tile { position: relative; flex: 0 0 auto; width: calc(68px * var(--u)); height: calc(68px * var(--u)); margin-left: 2px; }
+    .sticker {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      border-radius: calc(18px * var(--u)); border: 2.5px solid #111; box-shadow: 3px 3px 0 #111;
+      background: radial-gradient(rgba(17,17,17,.15) 1.1px, transparent 1.5px) 0 0 / 7px 7px, #ffd23f;
+      transform: rotate(-6deg);
+    }
+    .sticker svg { width: 78%; height: 78%; overflow: visible; }
+    .burst { position: absolute; inset: calc(-16px * var(--u)); width: calc(100% + 32px * var(--u)); height: calc(100% + 32px * var(--u)); pointer-events: none; overflow: visible; opacity: 0; }
+    .burst line { stroke: #111; stroke-width: 3.2; stroke-linecap: round; }
+
+    .sg { transform-box: fill-box; transform-origin: center; opacity: 0; }
+    .in .sticker { animation: stkSlap 6s infinite both; }
+    .in .sg1 { animation: sgA 6s infinite both; }
+    .in .sg2 { animation: sgB 6s infinite both; }
+    .in .sg3 { animation: sgC 6s infinite both; }
+    .in .burst { animation: stkBurst 6s infinite both; }
+    @keyframes stkSlap {
+      0% { opacity: 0; transform: scale(2.4) rotate(18deg); animation-timing-function: cubic-bezier(.2,.8,.2,1); }
+      7% { opacity: 1; transform: scale(.88) rotate(-9deg); animation-timing-function: ease-out; }
+      10% { transform: scale(1.07) rotate(-5deg); }
+      13%, 66% { opacity: 1; transform: scale(1) rotate(-6deg); }
+      70% { transform: rotate(0deg); }
+      73% { transform: rotate(-10deg); }
+      77% { transform: rotate(-3deg); }
+      80%, 92% { opacity: 1; transform: rotate(-6deg); }
+      97%, 100% { opacity: 0; transform: scale(.6) rotate(-20deg); }
+    }
+    @keyframes sgA { 0%,12% { opacity:0; transform: scale(0) rotate(-40deg); } 17% { opacity:1; transform: scale(1.25,.8) rotate(4deg); } 20% { transform: scale(.92,1.1) rotate(-2deg); } 23%,90% { opacity:1; transform:none; } 96%,100% { opacity:0; transform: scale(.5); } }
+    @keyframes sgB { 0%,20% { opacity:0; transform: scale(0) rotate(40deg); } 25% { opacity:1; transform: scale(1.25,.8) rotate(-4deg); } 28% { transform: scale(.92,1.1) rotate(2deg); } 31%,90% { opacity:1; transform:none; } 96%,100% { opacity:0; transform: scale(.5); } }
+    @keyframes sgC { 0%,28% { opacity:0; transform: scale(0) rotate(-40deg); } 33% { opacity:1; transform: scale(1.25,.8) rotate(4deg); } 36% { transform: scale(.92,1.1) rotate(-2deg); } 39%,90% { opacity:1; transform:none; } 96%,100% { opacity:0; transform: scale(.5); } }
+    @keyframes stkBurst { 0%,36% { opacity:0; transform: scale(.55); } 40% { opacity:1; transform: scale(1); } 54%,100% { opacity:0; transform: scale(1.3); } }
+
+    .copy { min-width: 0; display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; }
+    .l1 { font-size: calc(13px * var(--u)); line-height: 1.3; font-weight: 600; }
+    .l2 { font-size: calc(15.5px * var(--u)); line-height: 1.25; font-weight: 900; letter-spacing: .1px; }
+    .root:not(.in) .l1, .root:not(.in) .l2 { opacity: 0; }
+    .in .l1 { animation: stRise .5s .2s cubic-bezier(.2,1.2,.3,1) backwards; }
+    .in .l2 { animation: stRise .5s .34s cubic-bezier(.2,1.2,.3,1) backwards; }
+    @keyframes stRise { from { opacity: 0; transform: translateY(8px); } }
+    .hl { position: relative; z-index: 0; white-space: nowrap; font-weight: 900; }
+    .hl::before {
+      content: ""; position: absolute; z-index: -1; left: -4px; right: -4px; bottom: 0; height: 62%;
+      background: #ffd23f; border-radius: 3px; transform: skewX(-8deg) scaleX(0); transform-origin: left center;
+    }
+    .in .hl::before { animation: marker 6s infinite both; }
+    @keyframes marker { 0%,26% { transform: skewX(-8deg) scaleX(0); transform-origin: left center; } 38%,90% { transform: skewX(-8deg) scaleX(1); transform-origin: left center; } 96%,100% { transform: skewX(-8deg) scaleX(0); transform-origin: right center; } }
+
+    .go {
+      flex: 0 0 auto; display: grid; place-items: center; width: calc(38px * var(--u)); height: calc(38px * var(--u));
+      border-radius: 50%; background: #111; color: #fff; box-shadow: 2px 2px 0 #2cd5a8;
+      transition: transform .16s cubic-bezier(.3,1.6,.5,1), box-shadow .16s ease;
+    }
+    .go svg { width: calc(17px * var(--u)); height: calc(17px * var(--u)); }
+    .st:hover .go { transform: translate(-1px, -1px) rotate(-8deg); box-shadow: 3px 3px 0 #2cd5a8; }
+    .in .go svg { animation: stHop 3s 1.4s infinite; }
+    @keyframes stHop { 0%,60%,100% { transform: translateX(0); } 70% { transform: translateX(5px) scaleX(1.2); } 80% { transform: translateX(-1px); } 90% { transform: translateX(0); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .st, .l1, .l2, .sticker, .sg, .go svg { animation: none !important; transition: none !important; }
+      .root:not(.in) .st, .root:not(.in) .l1, .root:not(.in) .l2 { opacity: 1; }
+      .sg { opacity: 1 !important; transform: none !important; }
+      .burst { display: none; }
+      .hl::before { animation: none !important; transform: skewX(-8deg) scaleX(1); }
+    }
+`;
+  var STICKER_HTML = `
+    <div class="wrap"><a class="st" href="${LINK}" target="_blank" rel="noopener" aria-label="This app was made by ScaleVibe. Want Yours? Open the ScaleVibe website.">
+      <span class="tile" aria-hidden="true">
+        <svg class="burst" viewBox="0 0 100 100"><line x1="90.0" y1="50.0" x2="99.0" y2="50.0"/><line x1="84.6" y1="70.0" x2="92.4" y2="74.5"/><line x1="70.0" y1="84.6" x2="74.5" y2="92.4"/><line x1="50.0" y1="90.0" x2="50.0" y2="99.0"/><line x1="30.0" y1="84.6" x2="25.5" y2="92.4"/><line x1="15.4" y1="70.0" x2="7.6" y2="74.5"/><line x1="10.0" y1="50.0" x2="1.0" y2="50.0"/><line x1="15.4" y1="30.0" x2="7.6" y2="25.5"/><line x1="30.0" y1="15.4" x2="25.5" y2="7.6"/><line x1="50.0" y1="10.0" x2="50.0" y2="1.0"/><line x1="70.0" y1="15.4" x2="74.5" y2="7.6"/><line x1="84.6" y1="30.0" x2="92.4" y2="25.5"/></svg>
+        <span class="sticker"><svg viewBox="105 28 400 512" focusable="false"><g class="sg sg1"><line x1="198" y1="466" x2="330.2" y2="388.4" stroke="#111" stroke-width="110"/><circle cx="198" cy="466" r="55" fill="#111"/><line x1="198" y1="466" x2="319" y2="395" stroke="#2cd5a8" stroke-width="84"/><circle cx="198" cy="466" r="42" fill="#2cd5a8"/><path d="M178 452 L232 421" stroke="#fff" stroke-opacity=".6" stroke-width="13" stroke-linecap="round"/></g><g class="sg sg2"><path d="M289.7 271.5 L412 342 L319.6 392.2" fill="none" stroke="#111" stroke-width="110" stroke-linejoin="round"/><path d="M301 278 L412 342 L331 386" fill="none" stroke="#2aa3e0" stroke-width="84" stroke-linejoin="round"/><path d="M330 296 L392 331" stroke="#fff" stroke-opacity=".55" stroke-width="13" stroke-linecap="round"/></g><g class="sg sg3"><path d="M410 92 L198 215 L299.3 274.5" fill="none" stroke="#111" stroke-width="110" stroke-linejoin="round"/><circle cx="410" cy="92" r="55" fill="#111"/><path d="M410 92 L198 215 L288 268" fill="none" stroke="#4b8bf9" stroke-width="84" stroke-linejoin="round"/><circle cx="410" cy="92" r="42" fill="#4b8bf9"/><path d="M372 80 L250 150" stroke="#fff" stroke-opacity=".55" stroke-width="13" stroke-linecap="round"/></g></svg></span>
+      </span>
+      <span class="copy">
+        <span class="l1">This app was made by <span class="hl">ScaleVibe</span>.</span>
+        <span class="l2">Want Yours? Tap here.</span>
+      </span>
+      <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></span>
+    </a></div>
+`;
+
+  class ScaleVibeBadge extends HTMLElement {
+    connectedCallback() {
+      if (this._ready) return;
+      this._ready = true;
+      var root = this.attachShadow({ mode: 'open' });
+      root.innerHTML = '<style>' + COMMON + STICKER_CSS + '</style><div class="root">' + STICKER_HTML + '</div>';
+      this._root = root.querySelector('.root');
+      var self = this;
+
+      if (!('IntersectionObserver' in window)) {
+        this._root.classList.add('in');
+        this.setAttribute('data-live', '');
+        return;
+      }
+      this._io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            self._root.classList.add('in');
+            self.setAttribute('data-live', '');
+          } else {
+            self.removeAttribute('data-live');
+          }
+        });
+      }, { threshold: 0.35 });
+      this._io.observe(this);
+    }
+    disconnectedCallback() {
+      if (this._io) this._io.disconnect();
+    }
+  }
+
+  window.customElements.define('scalevibe-badge', ScaleVibeBadge);
+
+  // Optional: add data-auto (and data-size, data-align) to the script tag.
+  var s = document.currentScript;
+  if (s && s.hasAttribute('data-auto')) {
+    var add = function () {
+      var el = document.createElement('scalevibe-badge');
+      el.setAttribute('look', 'sticker');
+      ['size', 'align'].forEach(function (k) {
+        var v = s.getAttribute('data-' + k);
+        if (v) el.setAttribute(k, v);
+      });
+      document.body.appendChild(el);
+    };
+    if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
+  }
+})();
+
+</script>
+<script>
+/* Store management additions. Loaded after the original admin script. */
+let workspace = null, workspaceError = '', pendingOrders = new Map(), language = 'en';
+try { language = localStorage.getItem('patanjali_admin_language') === 'hi' ? 'hi' : 'en'; } catch (_) {}
+let updatedAt = null, refreshing = false, cloudTestState = 'Not tested';
+const baseNavigate = navigate, baseRefreshCatalog = refreshCatalog, baseRenderMore = renderMore, baseShowDialog = showDialog;
+const on = v => v === true || String(v).toUpperCase() === 'TRUE';
+const records = (key) => workspace?.[key] || [];
+const workspaceIndexes = new WeakMap();
+function byId(key,col,id) {
+  if (!workspace) return null;
+  let indexes = workspaceIndexes.get(workspace);
+  if (!indexes) { indexes = new Map(); workspaceIndexes.set(workspace,indexes); }
+  const indexKey = key + ':' + col;
+  if (!indexes.has(indexKey)) indexes.set(indexKey,new Map(records(key).map(r => [String(r[col]),r])));
+  return indexes.get(indexKey).get(String(id));
+}
+const sorted = rows => rows.slice().sort((a,b) => Number(a.sort_order || 0) - Number(b.sort_order || 0) || String(a.category_id).localeCompare(String(b.category_id)));
+function tr(s) {
+  if (language !== 'hi') return s;
+  if (Object.prototype.hasOwnProperty.call(translations,s)) return translations[s];
+  const status = /^Change this order to (.+)\?$/.exec(s);
+  if (status) return 'Order ka status ' + tr(status[1]) + ' karein?';
+  if (/^Save price changes for .+\?$/.test(s)) return 'Is product ki price save karein?';
+  return s;
+}
+async function loadWorkspace() {
+  try {
+    const data = await request('workspace.get', {}, true);
+    workspace = data; workspaceError = ''; updatedAt = new Date(); updateTools();
+    return true;
+  } catch (e) {
+    workspaceError = e.message || 'Management data is unavailable.';
+    return false;
+  }
+}
+function updateTools() {
+  const el = document.querySelector('#workspaceUpdated');
+  if (el) el.textContent = updatedAt ? 'Last updated ' + date(updatedAt) : 'Waiting for refresh';
+}
+function managementNotice() {
+  return notice('Management data is unavailable. Deploy the backend additions and try again.', true) +
+    '<button class="secondary" data-act="workspaceRefresh">Try again</button>';
+}
+navigate = async function(t, sub = '') {
+  if (adapter() && (t === 'Category' || t === 'More' || t === 'Stock' || t === 'Prices')) await loadWorkspace();
+  await baseNavigate(t, sub);
+  if (connected && !workspaceError) { updatedAt = new Date(); updateTools(); }
+};
+refreshCatalog = async function() {
+  await loadWorkspace();
+  return baseRefreshCatalog();
+};
+function siblings(parent) {
+  const list = sorted(records('categories').filter(c => String(c.parent_id || '') === String(parent || '')));
+  const ids = pendingOrders.get(parent || '');
+  if (!ids || ids.length !== list.length || ids.some(id => !list.some(c => c.category_id === id))) return list;
+  return ids.map(id => list.find(c => c.category_id === id));
+}
+function categoryControls(c, i, count) {
+  const id = esc(c.category_id);
+  return '<div class="actions"><button class="secondary small" data-act="categoryEdit" data-id="' + id + '">Edit</button>' +
+    '<button class="secondary small" data-act="move" data-id="' + id + '" data-dir="-1" ' + (i === 0 ? 'disabled' : '') + '>Move up</button>' +
+    '<button class="secondary small" data-act="move" data-id="' + id + '" data-dir="1" ' + (i === count-1 ? 'disabled' : '') + '>Move down</button>' +
+    '<button class="secondary small" data-act="categoryPosition" data-id="' + id + '">Set sequence</button>' +
+    '<button class="secondary small" data-act="categoryActive" data-id="' + id + '">' + (on(c.is_active) ? 'Deactivate' : 'Reactivate') + '</button></div>';
+}
+function saveOrderButton(parent) {
+  return pendingOrders.has(parent || '') ? '<button class="primary" data-act="saveCategoryOrder" data-id="' + esc(parent || '') + '">Save order</button>' : '';
+}
+renderCategories = function() {
+  if (!workspace) { main.innerHTML = head('Category','Organize categories and subcategories.') + managementNotice(); return; }
+  const mains = siblings('');
+  main.innerHTML = head('Category','Set the order customers see. Move categories, then save the order.') +
+    '<div class="toolbar"><button class="primary" data-act="categoryNew">Add category</button>' + saveOrderButton('') + '</div>' +
+    '<div class="stack">' + (mains.map((c,i) => {
+      const children = siblings(c.category_id);
+      return '<article class="rowcard"><div class="identity"><span class="sequence">' + (i+1) + '</span>' + productThumb(c) +
+        '<div><h3 style="margin:0">' + esc(c.name_en) + '</h3><div class="meta">' + (on(c.is_active) ? 'Active' : 'Inactive') + '</div></div></div>' +
+        categoryControls(c,i,mains.length) + '<div class="category-group"><div class="actions"><b>Subcategories</b>' +
+        '<button class="secondary small" data-act="categoryNew" data-id="' + esc(c.category_id) + '">Add subcategory</button>' +
+        saveOrderButton(c.category_id) + '</div>' +
+        (children.map((s,j) => '<div class="category-child"><div class="identity"><span class="sequence">' + (j+1) + '</span>' +
+          productThumb(s) + '<div><b>' + esc(s.name_en) + '</b><div class="meta">' + esc(c.name_en) + ' · ' +
+          (on(s.is_active) ? 'Active' : 'Inactive') + '</div></div></div>' + categoryControls(s,j,children.length) + '</div>').join('') || '<p class="meta">No subcategories yet.</p>') +
+        '</div></article>';
+    }).join('') || empty('No categories yet.','Category')) + '</div>';
+};
+function stagePosition(id, position) {
+  const c = byId('categories','category_id',id); if (!c) return;
+  const parent = String(c.parent_id || ''), list = siblings(parent).map(r => r.category_id);
+  const old = list.indexOf(id);
+  if (old < 0 || !Number.isInteger(position) || position < 1 || position > list.length) return;
+  list.splice(old,1); list.splice(position-1,0,id); pendingOrders.set(parent,list); renderCategories();
+}
+moveCategory = async function(id,dir) {
+  const c = byId('categories','category_id',id); if (!c) return;
+  const list = siblings(String(c.parent_id || ''));
+  stagePosition(id,list.findIndex(r => r.category_id === id)+1+dir);
+};
+categoryDialog = function(id,parent) {
+  if (!canWrite() || !workspace) return;
+  const c = id ? byId('categories','category_id',id) : null;
+  if (id && !c) return;
+  baseShowDialog(id ? 'Edit category' : parent ? 'Add subcategory' : 'Add category',
+    formGrid([field('name_en','Name (English)',c?.name_en || '','text','required maxlength="200"'),
+      field('name_hi','Name (Hindi)',c?.name_hi || ''),field('name_mr','Name (Marathi)',c?.name_mr || ''),
+      field('image_url','Hosted image URL',c?.image_url || '','url','maxlength="300"'),
+      field('active','Active',c ? on(c.is_active) : true,'check')]),
+    async f => {
+      if (!f.active && !confirmAction('Deactivate this category? Its products will leave the catalog.')) return false;
+      const data = {name_en:f.name_en,name_hi:f.name_hi,name_mr:f.name_mr,image_url:f.image_url,is_active:f.active};
+      if (id) data.category_id = id; else if (parent) data.parent_id = parent;
+      await request('categories.upsert',data,true); toast('Category saved.'); await refreshCatalog();
+    });
+  attachImagePicker(document.querySelector('#dialogForm'),'image_url',parent || c?.parent_id ? 'subcategories' : 'categories');
+};
+function renderOffers() {
+  if (!workspace) { main.innerHTML = head('Free products','Manage offers.') + managementNotice(); return; }
+  const variants = records('variants'), products = records('products');
+  const name = id => {
+    const v = variants.find(x => String(x.variant_id) === String(id));
+    const p = v && products.find(x => x.product_id === v.product_id);
+    return v ? (p?.name || '') + ' · ' + v.weight_label : 'Unavailable item';
+  };
+  main.innerHTML = '<button class="textbtn back" data-module="">← Back to More</button>' +
+    head('Free products','See the offers attached to each paid product.') +
+    '<div class="toolbar"><button class="primary" data-act="offerNew">Add offer</button></div><div class="stack">' +
+    (records('rules').map(r => '<article class="rowcard"><h3 style="margin:0">' + esc(name(r.trigger_variant_id)) +
+      '</h3><div><span class="offer-tag">' + esc(r.offer_type || 'FREE') + '</span> → ' + esc(name(r.free_variant_id)) +
+      '</div><div class="meta">Buy ' + esc(r.min_trigger_qty) + ' · Receive ' + esc(r.free_qty) + ' · ' +
+      (on(r.is_active) ? 'Active' : 'Inactive') + '</div><div class="actions"><button class="secondary small" data-act="offerEdit" data-id="' +
+      esc(r.rule_id) + '">Edit</button><button class="secondary small" data-act="offerActive" data-id="' + esc(r.rule_id) + '">' +
+      (on(r.is_active) ? 'Deactivate' : 'Reactivate') + '</button></div></article>').join('') || empty('No offers yet.','box')) + '</div>';
+}
+function offerDialog(id) {
+  if (!canWrite() || !workspace) return;
+  const r = id ? byId('rules','rule_id',id) : null;
+  const vs = records('variants'), ps = records('products');
+  const eligible = v => on(v.is_visible) && on(ps.find(p => p.product_id === v.product_id)?.is_active);
+  const choices = vs.filter(eligible);
+  const pName = v => ps.find(p => p.product_id === v.product_id)?.name || '';
+  const trigger = vs.find(v => v.variant_id === r?.trigger_variant_id);
+  const products = ps.filter(p => choices.some(v => v.product_id === p.product_id));
+  const options = [['','Choose product'], ...products.map(p => [p.product_id,p.name])];
+  const variantOptions = pid => [['','Choose weight'], ...choices.filter(v => v.product_id === pid).map(v => [v.variant_id,v.weight_label])];
+  baseShowDialog(id ? 'Edit offer' : 'Add offer', formGrid([
+    selectField('product','Paid product',trigger?.product_id || '',options),
+    selectField('trigger','Paid weight',r?.trigger_variant_id || '',variantOptions(trigger?.product_id)),
+    selectField('free','Free product and weight',r?.free_variant_id || '',[['','Choose product'], ...choices.map(v => [v.variant_id,pName(v)+' · '+v.weight_label])]),
+    selectField('type','Offer type',r?.offer_type || 'FREE',[['FREE','FREE'],['GIFT','GIFT']]),
+    field('min','Qualifying purchase quantity',r?.min_trigger_qty || 1,'number','required min="1" max="99" step="1"'),
+    field('qty','Free quantity',r?.free_qty || 1,'number','required min="1" max="99" step="1"'),
+    field('promo_image_url','Optional promotional image URL',r?.promo_image_url || '','url','maxlength="300"'),
+    field('active','Active',r ? on(r.is_active) : true,'check')
+  ]), async f => {
+    if (f.trigger === f.free) throw Error('Choose two different variants.');
+    await request('offers.save',{rule_id:id || '',trigger_variant_id:f.trigger,free_variant_id:f.free,offer_type:f.type,
+      min_trigger_qty:Number(f.min),free_qty:Number(f.qty),is_active:f.active,promo_image_url:f.promo_image_url},true);
+    toast('Offer saved.'); await refreshCatalog();
+  });
+  const form = document.querySelector('#dialogForm');
+  form.elements.product.addEventListener('change', () => {
+    form.elements.trigger.innerHTML = variantOptions(form.elements.product.value).map(([v,n]) => '<option value="' + esc(v) + '">' + esc(n) + '</option>').join('');
+  });
+  const catalogImage = () => {
+    const v = byId('variants','variant_id',form.elements.free.value);
+    return v ? (byId('products','product_id',v.product_id)?.image_url || '') : '';
+  };
+  attachImagePicker(form,'promo_image_url','free-products',catalogImage);
+  form.elements.free.addEventListener('change',() => form.elements.promo_image_url.dispatchEvent(new Event('input')));
+}
+function attachImagePicker(form, name, folder, fallback = () => '') {
+  const input = form?.elements[name]; if (!input || input.closest('.image-picker')) return;
+  const box = document.createElement('div'); box.className = 'image-picker';
+  box.innerHTML = '<b>Image preview</b><img alt="Image preview" hidden><label>Choose image<input type="file" accept="image/jpeg,image/png,image/webp"></label>' +
+    '<progress max="100" value="0" hidden></progress><span class="meta" role="status"></span>' +
+    '<button type="button" class="secondary small">Remove image</button>';
+  input.closest('label').after(box);
+  const img = box.querySelector('img'), file = box.querySelector('input'), progress = box.querySelector('progress'), status = box.querySelector('[role=status]');
+  function preview() {
+    const url = input.value.trim() || fallback(); img.hidden = !/^https:\/\//i.test(url);
+    if (!img.hidden) img.src = url; else img.removeAttribute('src');
+  }
+  input.addEventListener('input',preview); preview();
+  box.querySelector('button').addEventListener('click',() => { input.value = ''; file.value = ''; status.textContent = 'Image removed.'; preview(); });
+  file.addEventListener('change', async () => {
+    const chosen = file.files[0]; if (!chosen) return;
+    if (!['image/jpeg','image/png','image/webp'].includes(chosen.type) || chosen.size > 8 * 1024 * 1024) {
+      status.textContent = 'Choose a JPEG, PNG or WebP image up to 8 MB.'; file.value = ''; return;
+    }
+    if (!workspace?.cloudinary?.cloud_name || !workspace?.cloudinary?.upload_preset) {
+      status.textContent = 'Save Cloudinary settings in Connect first.'; file.value = ''; return;
+    }
+    const submit = form.querySelector('[type=submit]');
+    if (submit) submit.disabled = true;
+    file.disabled = true; progress.hidden = false; progress.value = 0; status.textContent = 'Uploading…';
+    try {
+      const url = await uploadImage(chosen,folder,p => { progress.value = p; });
+      input.value = url; preview(); status.textContent = 'Image uploaded. Save the form to use it.';
+      if (folder === 'tests') { cloudTestState = 'Test successful'; updateCloudStatus(); }
+    } catch (e) {
+      status.textContent = e.message || 'Upload failed. Try again.';
+      if (folder === 'tests') { cloudTestState = 'Test failed'; updateCloudStatus(); }
+    }
+    finally { if (submit) submit.disabled = false; file.disabled = false; file.value = ''; progress.hidden = true; }
+  });
+}
+const uploads = new Map();
+function uploadImage(file, folder, progress) {
+  const config = workspace?.cloudinary;
+  if (!config?.cloud_name || !config?.upload_preset) return Promise.reject(Error('Save Cloudinary settings in Connect first.'));
+  const key = [config.cloud_name,config.upload_preset,folder,file.name,file.size,file.lastModified].join('|');
+  if (uploads.has(key)) return Promise.resolve(uploads.get(key));
+  return new Promise((resolve,reject) => {
+    const xhr = new XMLHttpRequest(), data = new FormData();
+    data.append('file',file); data.append('upload_preset',config.upload_preset); data.append('folder','patanjali/' + folder);
+    xhr.open('POST','https://api.cloudinary.com/v1_1/' + encodeURIComponent(config.cloud_name) + '/image/upload');
+    xhr.timeout = 60000;
+    xhr.upload.onprogress = e => { if (e.lengthComputable) progress(Math.round(100*e.loaded/e.total)); };
+    xhr.onerror = xhr.ontimeout = () => reject(Error('Upload failed. Check the connection and try again.'));
+    xhr.onload = () => {
+      let result; try { result = JSON.parse(xhr.responseText); } catch (_) {}
+      if (xhr.status < 200 || xhr.status >= 300 || !/^https:\/\//i.test(result?.secure_url || '')) {
+        reject(Error('Upload failed. Check the Cloudinary settings and try again.')); return;
+      }
+      uploads.set(key,result.secure_url); resolve(result.secure_url);
+    };
+    xhr.send(data);
+  });
+}
+showDialog = function(title,body,submit = null,submitLabel = 'Save') {
+  baseShowDialog(title,body,submit,submitLabel);
+  const form = document.querySelector('#dialogForm');
+  if (form?.elements.image_url) attachImagePicker(form,'image_url',moduleName === 'Banners' ? 'banners' : 'products');
+};
+function cloudinaryPanel() {
+  const c = workspace?.cloudinary || {};
+  return '<section class="panel" style="margin-top:16px"><h2>Cloudinary images</h2><p class="subtle">Save the cloud name and upload preset, then choose a test image.</p>' +
+    '<div class="detail-grid" style="margin-top:14px">' + detailItem('Cloud Name',c.cloud_name) + detailItem('Upload Preset Name',c.upload_preset) +
+    '<div><b>Upload test</b><span data-cloud-status>' + esc(cloudTestState) + '</span></div></div>' +
+    '<div class="actions" style="margin-top:15px"><button class="primary" data-act="cloudConfig">Edit configuration</button>' +
+    '<button class="secondary" data-act="cloudTest">Test upload</button></div></section>';
+}
+function updateCloudStatus() {
+  const el = document.querySelector('[data-cloud-status]'); if (el) el.textContent = cloudTestState;
+}
+renderMore = function() {
+  if (moduleName === 'Free products') { renderOffers(); return; }
+  baseRenderMore();
+  if (!moduleName) {
+    main.querySelector('.stack')?.insertAdjacentHTML('beforeend','<button class="module" data-module="Free products"><span class="iconbox">' + icon('box') + '</span><span><h3>Free products</h3><div class="meta">Manage FREE and GIFT offers</div></span><span class="chev">' + icon('chevron') + '</span></button>');
+  } else if (moduleName === 'Connect') main.insertAdjacentHTML('beforeend',cloudinaryPanel());
+};
+function cloudConfigDialog() {
+  const c = workspace?.cloudinary || {};
+  baseShowDialog('Cloudinary configuration',formGrid([
+    field('cloud_name','Cloud Name',c.cloud_name || '','text','required maxlength="100"'),
+    field('upload_preset','Upload Preset Name',c.upload_preset || '','text','required maxlength="150"')
+  ]),async f => {
+    await request('cloudinary.config.save',f,true); cloudTestState = 'Not tested'; await loadWorkspace(); renderMore(); toast('Configuration saved.');
+  });
+}
+function cloudTestDialog() {
+  if (!workspace?.cloudinary?.cloud_name) { toast('Save Cloudinary settings in Connect first.',true); return; }
+  baseShowDialog('Test upload','<p>Choose a test image. It will be uploaded to your Cloudinary account.</p><label class="fieldlabel">Image URL<input name="image_url" type="url" readonly></label>');
+  attachImagePicker(document.querySelector('#dialogForm'),'image_url','tests');
+}
+productResults = function() {
+  const el = document.querySelector('#results'); if (!el) return;
+  if (!workspace) { el.innerHTML = managementNotice(); return; }
+  const list = records('products').filter(p => [p.name,...records('variants').filter(v => v.product_id === p.product_id).map(v => v.variant_id)].join(' ').toLowerCase().includes(query.toLowerCase()));
+  el.innerHTML = list.slice(0,100).map(p => '<article class="rowcard"><div class="rowtop"><div class="identity">' + productThumb(p) +
+    '<div><h3 style="margin:0">' + esc(p.name) + '</h3><div class="meta">' + (on(p.is_active) ? 'Active' : 'Inactive') + '</div></div></div>' +
+    '<button class="secondary small" data-act="productEdit" data-id="' + esc(p.product_id) + '">Edit</button></div>' +
+    records('variants').filter(v => v.product_id === p.product_id).map(v => '<div class="minirow"><span>' + esc(v.weight_label) + ' · ' + esc(v.variant_id) +
+      '</span><button class="secondary small" data-act="variantEdit" data-id="' + esc(v.variant_id) + '">Edit weight</button></div>').join('') +
+    '<button class="secondary small" data-act="variantNew" data-id="' + esc(p.product_id) + '">Add weight</button></article>').join('') || empty('No matching products.','search');
+  if (list.length > 100) el.innerHTML += '<p class="meta">Showing 100 matches. Refine your search.</p>';
+};
+productDialog = function(id) {
+  if (!canWrite() || !workspace) return;
+  const p = id ? byId('products','product_id',id) : {};
+  if (!p) return;
+  const cats = records('categories').filter(c => c.parent_id);
+  const fields = [field('name','Product name',p.name || '','text','required maxlength="200"'),
+    selectField('category','Subcategory',p.category_id || '',[['','Choose subcategory'],...cats.map(c => [c.category_id,c.name_en])]),
+    field('image_url','Hosted image URL',p.image_url || '','url','maxlength="300"'),field('active','Active',id ? on(p.is_active) : true,'check')];
+  if (!id) fields.push(field('code','First item code','','text','required maxlength="40"'),field('weight','First weight label','','text','required maxlength="120"'),field('mrp','First MRP (₹)','','number','required min="0.01" step="0.01"'));
+  let savedId = id;
+  showDialog(id ? 'Edit product' : 'Add product',formGrid(fields),async f => {
+    if (!f.active && !confirmAction('Deactivate this product?')) return false;
+    const data = {name:f.name,category_id:f.category,image_url:f.image_url,is_active:f.active};
+    if (savedId) data.product_id = savedId;
+    const saved = await request('products.upsert',data,true); savedId = saved.product_id;
+    if (!id) {
+      try { await request('variants.upsert',{variant_id:f.code,product_id:savedId,weight_label:f.weight,mrp:Number(f.mrp),is_visible:true},true); }
+      catch (e) { throw Error('Product saved. Add its weight from Products. ' + e.message); }
+    }
+    toast('Product saved.'); await refreshCatalog();
+  });
+};
+findVariant = function(id) {
+  if (!workspace) return allVariants().find(v => String(v.variant_id) === String(id));
+  const v = byId('variants','variant_id',id); if (!v) return null;
+  const p = byId('products','product_id',v.product_id);
+  const shown = allVariants().find(x => String(x.variant_id) === String(id));
+  return {...v,...shown,product:p,effective_price:shown?.effective_price ?? Number(v.mrp),
+    in_stock:String(v.stock_qty) === '' || Number(v.stock_qty) > 0};
+};
+renderCatalogPage = function() {
+  if (tab === 'Category') { renderCategories(); return; }
+  if (!workspace) { main.innerHTML = head(tab,'Store workspace') + managementNotice(); return; }
+  const stock = tab === 'Stock';
+  main.innerHTML = head(tab,stock ? 'Manage quantities and shop visibility independently.' : 'Review each weight and update its pricing.') +
+    '<div class="toolbar"><input id="search" type="search" placeholder="Search product or item code" aria-label="Search products" value="' + esc(query) + '"></div>' +
+    '<div id="results" class="stack"></div>';
+  variantResults();
+};
+variantResults = function() {
+  const el = document.querySelector('#results'); if (!el) return;
+  const list = records('variants').map(v => ({...v,product:byId('products','product_id',v.product_id)}))
+    .filter(v => [v.product?.name,v.variant_id,v.weight_label].join(' ').toLowerCase().includes(query.toLowerCase()));
+  el.innerHTML = list.slice(0,100).map(v => {
+    const id = esc(v.variant_id), p = v.product || {};
+    const identity = '<div class="identity">' + productThumb(p) + '<div><h3 style="margin:0">' + esc(p.name) +
+      '</h3><div class="meta">' + esc(v.weight_label) + ' · ' + id + '</div></div></div>';
+    const details = tab === 'Stock' ?
+      '<div class="variant"><span class="pill">' + (String(v.stock_qty) === '' ? 'Stock is not tracked' : 'Stock: ' + esc(v.stock_qty)) +
+      '</span><span class="meta">' + (on(v.is_visible) ? 'Shown in shop' : 'Hidden from shop') + '</span><div class="actions">' +
+      '<button class="secondary small" data-act="quantity" data-id="' + id + '">Set quantity</button>' +
+      '<button class="secondary small" data-act="visibility" data-id="' + id + '">' + (on(v.is_visible) ? 'Hide from shop' : 'Show in shop') + '</button></div></div>' :
+      '<div class="variant"><b>MRP ' + money(v.mrp) + '</b><button class="secondary small" data-act="price" data-id="' + id + '">Edit price</button></div>';
+    return '<article class="rowcard">' + identity + details + '</article>';
+  }).join('') || empty('No matching products.','search');
+  if (list.length > 100) el.innerHTML += '<p class="meta">Showing 100 matches. Refine your search.</p>';
+};
+quantityDialog = function(id) {
+  const v = findVariant(id); if (!v || !canWrite()) return;
+  showDialog('Stock quantity','<p>' + esc(v.product?.name) + ' · ' + esc(v.weight_label) + '</p>' +
+    formGrid([field('qty','New quantity',v.stock_qty,'number','min="0" step="1"'),
+      field('untracked','Stock is not tracked',String(v.stock_qty) === '','check')]),async f => {
+    if (!f.untracked && f.qty === '') throw Error('Enter a quantity or choose untracked stock.');
+    await request('stock.update',{items:[{variant_id:id,stock_qty:f.untracked ? '' : Number(f.qty)}]},true);
+    toast('Stock quantity updated.'); await refreshCatalog();
+  });
+};
+visibilityDialog = function(id) {
+  const v = findVariant(id); if (!v || !canWrite()) return;
+  const visible = !on(v.is_visible);
+  showDialog(visible ? 'Show in shop' : 'Hide from shop','<p>' + esc(v.product?.name) + ' · ' + esc(v.weight_label) + '</p>' +
+    notice('Stock will stay unchanged.'),async () => {
+    if (!visible && !confirmAction('Hide this variant from the shop? Stock will stay unchanged.')) return false;
+    await request('visibility.update',{items:[{variant_id:id,is_visible:visible}]},true);
+    toast('Variant saved.'); await refreshCatalog();
+  });
+};
+function indiaDate(value) {
+  if (!value) return '';
+  const d = new Date(value); if (Number.isNaN(d.getTime())) return '';
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',year:'numeric',month:'2-digit',day:'2-digit'})
+    .formatToParts(d).map(p => [p.type,p.value]));
+  return parts.year + '-' + parts.month + '-' + parts.day;
+}
+priceDialog = function(id) {
+  const v = findVariant(id); if (!v || !canWrite()) return;
+  showDialog('Edit price','<p>' + esc(v.product?.name) + ' · ' + esc(v.weight_label) + '</p>' +
+    formGrid([field('mrp','MRP (₹)',v.mrp,'number','required min="0.01" step="0.01"'),
+      field('replace','Replace special price and dates',false,'check'),
+      field('special','Special price (₹)',v.special_price || '','number','min="0.01" step="0.01"'),
+      field('from','Start date',indiaDate(v.special_from),'date'),field('to','End date',indiaDate(v.special_to),'date')]) +
+    '<p id="saving" class="meta">Leave replacement off to keep the current special price.</p>',async f => {
+      const mrp = Number(f.mrp), patch = {variant_id:id,mrp};
+      if (!Number.isFinite(mrp) || mrp <= 0) throw Error('Enter a valid MRP.');
+      if (f.replace) {
+        if (f.special !== '' && (!(Number(f.special) > 0) || Number(f.special) >= mrp)) throw Error('Special price must be below MRP.');
+        if (f.from && f.to && f.from > f.to) throw Error('End date must follow start date.');
+        Object.assign(patch,{special_price:f.special === '' ? '' : Number(f.special),
+          special_from:f.from ? f.from + 'T00:00:00+05:30' : '',special_to:f.to ? f.to + 'T23:59:59+05:30' : ''});
+      }
+      if (!confirmAction('Save this price?')) return false;
+      await request('prices.update',{items:[patch]},true); toast('Price updated.'); await refreshCatalog();
+    });
+};
+variantDialog = function(id,productId) {
+  if (!canWrite() || !workspace) return;
+  const v = id ? findVariant(id) : null, p = v?.product || byId('products','product_id',productId);
+  if (!p) return;
+  const fields = [field('code','Item code',v?.variant_id || '','text',v ? 'required readonly' : 'required maxlength="40"'),
+    field('weight','Weight label',v?.weight_label || '','text','required maxlength="120"'),
+    field('mrp','MRP (₹)',v?.mrp || '','number','required min="0.01" step="0.01"'),
+    field('visible','Show in shop',v ? on(v.is_visible) : true,'check')];
+  showDialog(v ? 'Edit weight' : 'Add weight','<p>' + esc(p.name) + '</p>' + formGrid(fields),async f => {
+    await request('variants.upsert',{variant_id:f.code,product_id:p.product_id,weight_label:f.weight,mrp:Number(f.mrp),is_visible:f.visible},true);
+    toast('Variant saved.'); await refreshCatalog();
+  });
+};
+document.addEventListener('click',async e => {
+  const b = e.target.closest('button[data-act]'); if (!b || b.disabled) return;
+  const act = b.dataset.act, id = b.dataset.id || '';
+  const extra = ['workspaceRefresh','saveCategoryOrder','categoryPosition','categoryActive','offerNew','offerEdit','offerActive','cloudConfig','cloudTest'];
+  if (!extra.includes(act)) return;
+  b.disabled = true;
+  try {
+    if (act === 'workspaceRefresh') { await loadWorkspace(); if (tab === 'Category') renderCategories(); else if (tab === 'More') renderMore(); }
+    if (act === 'saveCategoryOrder') {
+      const order = pendingOrders.get(id); if (!order) return;
+      await request('categories.order.save',{parent_id:id,order},true);
+      pendingOrders.delete(id); toast('Category order saved.'); await refreshCatalog();
+    }
+    if (act === 'categoryPosition') {
+      const c = byId('categories','category_id',id); if (!c) return;
+      const list = siblings(String(c.parent_id || ''));
+      baseShowDialog('Set sequence',formGrid([field('position','Sequence number',list.findIndex(x => x.category_id === id)+1,'number',
+        'required min="1" max="' + list.length + '" step="1"')]),async f => { stagePosition(id,Number(f.position)); });
+    }
+    if (act === 'categoryActive') {
+      const c = byId('categories','category_id',id); if (!c) return;
+      if (!on(c.is_active) || confirmAction('Deactivate this category? Its products will leave the catalog.')) {
+        await request('categories.upsert',{category_id:id,name_en:c.name_en,name_hi:c.name_hi,name_mr:c.name_mr,
+          image_url:c.image_url,parent_id:c.parent_id,is_active:!on(c.is_active)},true);
+        toast('Category saved.'); await refreshCatalog();
+      }
+    }
+    if (act === 'offerNew' || act === 'offerEdit') offerDialog(id);
+    if (act === 'offerActive') {
+      const r = byId('rules','rule_id',id); if (!r) return;
+      if (!on(r.is_active) || confirmAction('Deactivate this offer?')) {
+        await request('offers.save',{...r,is_active:!on(r.is_active)},true);
+        toast('Offer saved.'); await refreshCatalog();
+      }
+    }
+    if (act === 'cloudConfig') cloudConfigDialog();
+    if (act === 'cloudTest') cloudTestDialog();
+  } catch (err) { toast(err.message || 'Operation failed.',true); }
+  finally { b.disabled = false; }
+});
+async function silentRefresh(manual = false) {
+  if (refreshing || !adapter() || !navigator.onLine || document.hidden || dialog.open || pendingOrders.size) return;
+  refreshing = true;
+  const currentTab = tab, currentModule = moduleName;
+  try {
+    if (currentTab === 'Home') {
+      dashboard = await request('dashboard.get',{},true); settings = await request('settings.get');
+    } else if (currentTab === 'Orders') {
+      await loadOrders();
+    } else {
+      const results = await Promise.all([loadCatalog(),loadWorkspace()]);
+      if (!results[1]) throw Error(workspaceError);
+    }
+    updatedAt = new Date(); updateTools();
+    if (tab !== currentTab || moduleName !== currentModule || dialog.open ||
+        document.activeElement?.matches('input,select,textarea') || pendingOrders.size) return;
+    if (tab === 'Home') renderHome();
+    else if (tab === 'Orders') renderOrders();
+    else if (['Stock','Prices','Category'].includes(tab)) renderCatalogPage();
+    else if (tab === 'More') renderMore();
+    if (manual) toast('Store information refreshed.');
+  } catch (e) { if (manual) toast(e.message || 'Refresh failed.',true); }
+  finally { refreshing = false; }
+}
+const tools = document.createElement('div'); tools.className = 'workspace-tools';
+tools.innerHTML = '<span id="workspaceUpdated" class="meta">Waiting for refresh</span>' +
+  '<label>Language <select id="adminLanguage"><option value="en">English</option><option value="hi">Hinglish</option></select></label>' +
+  '<button class="secondary small" id="manualRefresh" type="button">Refresh</button>';
+document.querySelector('.topbar').after(tools);
+document.querySelector('#adminLanguage').value = language;
+document.querySelector('#manualRefresh').addEventListener('click',() => silentRefresh(true));
+setInterval(() => silentRefresh(),90000);
+document.addEventListener('visibilitychange',() => { if (!document.hidden) silentRefresh(); });
+window.addEventListener('online',() => silentRefresh());
+const translations = {
+  'Home':'Home','Orders':'Orders','Stock':'Stock','Prices':'Prices','Category':'Category','More':'Aur options',
+  'Products':'Products','Banners':'Banners','Shop':'Dukaan','Data':'Data','Connect':'Connection','Security':'Suraksha',
+  'Language':'Bhasha','Refresh':'Naya data dekhein','Store workspace':'Store ka kaam','STORE WORKSPACE':'STORE KA KAAM',
+  'Store administration':'Dukaan ka admin','Connected':'Connected','Connection issue':'Connection mein dikkat',
+  'Store tools and settings.':'Dukaan ke tools aur settings.','Store connection information.':'Store connection ki jaankari.',
+  'Backend':'Backend','Last successful response':'Aakhri connection','Store':'Dukaan','Signed in':'Sign in hai',
+  'Yes':'Haan','No':'Nahi','Check connection':'Connection check karein','Back to More':'Aur options par jaayein',
+  'Products, weights and item codes':'Products, weights aur item codes','Shop banners and links':'Dukaan ke banners aur links',
+  'Store details and availability':'Dukaan ki details aur availability','Exports and backup information':'Download aur backup ki jaankari',
+  'Connection and account status':'Connection aur account ka status','Change password and sign out':'Password badlein aur sign out karein',
+  'Free products':'Free products','Manage FREE and GIFT offers':'FREE aur GIFT offers manage karein',
+  'Organize categories and subcategories.':'Categories aur subcategories manage karein.',
+  'Set the order customers see. Move categories, then save the order.':'Customer ko jo order dikhega, use set karke save karein.',
+  'Add category':'Category jodein','Add subcategory':'Subcategory jodein','Subcategories':'Subcategories',
+  'Edit category':'Category badlein','Edit':'Badlein','Move up':'Upar le jaayein','Move down':'Neeche le jaayein',
+  'Set sequence':'Number set karein','Sequence number':'Kram ka number','Save order':'Order save karein',
+  'Deactivate':'Band karein','Reactivate':'Phir chalu karein','Active':'Chalu','Inactive':'Band',
+  'No subcategories yet.':'Abhi koi subcategory nahi hai.','No categories yet.':'Abhi koi category nahi hai.',
+  'Name (English)':'Naam (English)','Name (Hindi)':'Naam (Hindi)','Name (Marathi)':'Naam (Marathi)',
+  'Hosted image URL':'Image ka URL','Optional promotional image URL':'Alag offer image ka URL, agar chahiye',
+  'Image preview':'Image ka preview','Choose image':'Image chunein','Remove image':'Image hataayein',
+  'Image removed.':'Image hata di.','Uploading…':'Upload ho raha hai…',
+  'Image uploaded. Save the form to use it.':'Image upload ho gayi. Use karne ke liye save karein.',
+  'Choose a JPEG, PNG or WebP image up to 8 MB.':'8 MB tak ki JPEG, PNG ya WebP image chunein.',
+  'Save Cloudinary settings in Connect first.':'Pehle Connect mein Cloudinary settings save karein.',
+  'Upload failed. Check the connection and try again.':'Upload nahi hua. Connection check karke phir try karein.',
+  'Upload failed. Check the Cloudinary settings and try again.':'Cloudinary settings check karke phir try karein.',
+  'Cloudinary images':'Cloudinary images','Cloud Name':'Cloud Name','Upload Preset Name':'Upload Preset Name',
+  'Save configuration':'Settings save karein','Test upload':'Test upload',
+  'Edit configuration':'Settings badlein','Upload test':'Upload test','Not tested':'Abhi test nahi hua',
+  'Test successful':'Test ho gaya','Test failed':'Test nahi hua',
+  'Save the cloud name and upload preset, then choose a test image.':'Cloud name aur preset save karein, phir test image chunein.',
+  'Cloudinary configuration':'Cloudinary settings','Configuration saved.':'Settings save ho gayi.',
+  'Choose a test image. It will be uploaded to your Cloudinary account.':'Test image chunein. Yeh aapke Cloudinary account mein upload hogi.',
+  'Image URL':'Image URL','Add offer':'Offer jodein','Edit offer':'Offer badlein',
+  'See the offers attached to each paid product.':'Har paid product ke saath jude offers dekhein.',
+  'Paid product':'Kharida jaane wala product','Paid weight':'Uska weight','Free product and weight':'Free product aur weight',
+  'Choose product':'Product chunein','Choose weight':'Weight chunein','Offer type':'Offer ka type',
+  'Qualifying purchase quantity':'Offer ke liye kitne kharidne hain','Free quantity':'Kitne free dene hain',
+  'Buy':'Kharidein','Receive':'Milenge','No offers yet.':'Abhi koi offer nahi hai.',
+  'Offer saved.':'Offer save ho gaya.','Category saved.':'Category save ho gayi.','Category order saved.':'Category ka order save ho gaya.',
+  'Add product':'Product jodein','Edit product':'Product badlein','Product name':'Product ka naam',
+  'Subcategory':'Subcategory','Choose subcategory':'Subcategory chunein','First item code':'Pehla item code',
+  'First weight label':'Pehla weight','First MRP (₹)':'Pehli MRP (₹)','Add weight':'Weight jodein',
+  'Edit weight':'Weight badlein','Weight label':'Weight ka naam','Item code':'Item code','MRP (₹)':'MRP (₹)',
+  'Show in shop':'Dukaan mein dikhaayein','Product saved.':'Product save ho gaya.','Variant saved.':'Weight save ho gaya.',
+  'Save':'Save karein','Close':'Band karein','Close dialog':'Dialog band karein','Try again':'Phir try karein',
+  'Cancel':'Radd karein','Confirm update':'Update confirm karein','Edit price':'Price badlein',
+  'Set quantity':'Quantity set karein','Open order':'Order dekhein','Edit banner':'Banner badlein','Add banner':'Banner jodein',
+  'Edit shop settings':'Dukaan ki settings badlein','Download visible catalog':'Catalog download karein',
+  'Download order summaries':'Orders download karein','Open order history':'Purane orders dekhein',
+  'No matching orders.':'Koi matching order nahi mila.','No matching products.':'Koi matching product nahi mila.',
+  'Search products':'Products search karein','Search product or item code':'Product ya item code search karein',
+  'Search name or item code':'Naam ya item code search karein','Store information refreshed.':'Store ka data update ho gaya.',
+  'Management data is unavailable. Deploy the backend additions and try again.':'Management data nahi mila. Backend update ke baad phir try karein.',
+  'Loading store information…':'Store ka data aa raha hai…','Operation failed.':'Kaam poora nahi hua.',
+  'Order status updated.':'Order ka status update ho gaya.','Price updated.':'Price update ho gayi.',
+  'Stock quantity updated.':'Stock update ho gaya.','Sign in':'Sign in karein','Close order':'Order band karein',
+  'Recent orders':'Haal ke orders','Today’s sales':'Aaj ki sales','Today’s orders':'Aaj ke orders',
+  'Search orders':'Orders search karein','All statuses':'Sabhi status','All types':'Sabhi types',
+  'Store details':'Dukaan ki details','Save changes':'Badlav save karein','Cancel reason':'Cancel karne ki wajah',
+  'Order status':'Order ka status','Customer':'Customer','No orders yet.':'Abhi koi order nahi hai.'
+};
+Object.assign(translations,{
+  'Store overview':'Store ka overview','Welcome to your store dashboard.':'Aapke store dashboard mein swagat hai.',
+  'Store availability':'Dukaan ki availability','Home delivery':'Home delivery',
+  'Checking current delivery settings':'Delivery settings check ho rahi hain',
+  'Delivery is available under your store rules.':'Store ke rules ke hisaab se delivery available hai.',
+  'Customers can choose pickup when it is enabled.':'Pickup chalu ho toh customer pickup chun sakta hai.',
+  'Today’s orders':'Aaj ke orders','Today’s sales':'Aaj ki sales','Cancelled today':'Aaj cancel hue','Open orders':'Chalu orders',
+  'Orders by status':'Status ke hisaab se orders','All time':'Ab tak','View orders':'Orders dekhein',
+  'No recent orders.':'Abhi koi naya order nahi hai.','Recent orders will appear here.':'Naye orders yahaan dikhenge.',
+  'Low stock':'Kam stock','Manage stock':'Stock manage karein','No orders yet.':'Abhi koi order nahi hai.',
+  'No tracked items at the low-stock threshold.':'Kisi tracked item ka stock abhi kam nahi hai.',
+  'Low-stock items will appear here.':'Kam stock wale items yahaan dikhenge.',
+  'Status totals appear after owner access is connected.':'Connection ke baad status ke totals dikhenge.',
+  'Review orders and update their progress.':'Orders dekhein aur unka status update karein.',
+  'Search name, mobile or order ID':'Naam, mobile ya order ID search karein',
+  'Showing up to 200 latest orders for the selected filters.':'Chune hue filters ke 200 tak naye orders dikh rahe hain.',
+  'Order details':'Order ki details','Order':'Order','Status':'Status','Mobile':'Mobile','Placed':'Order aaya',
+  'Type':'Type','Slot':'Slot','Payment':'Payment','Address':'Pata','Map':'Map','Note':'Note',
+  'Items':'Items','Open map':'Map kholein','Product total':'Products ka total','Delivery fee':'Delivery charge',
+  'Grand total':'Kul total','Status history':'Status ka record','Update status':'Status update karein',
+  'New status':'Naya status','Cancellation reason':'Cancel karne ki wajah','Status note':'Status ki note',
+  'Update order status':'Order ka status badlein','Enter a cancellation reason.':'Cancel karne ki wajah likhein.',
+  'placed':'Aaya','accepted':'Manzoor','packed':'Pack hua','out_for_delivery':'Delivery par',
+  'delivered':'Pahunch gaya','ready_for_pickup':'Pickup ke liye taiyar','picked_up':'Pickup hua','cancelled':'Cancel hua',
+  'Placed':'Aaya','Accepted':'Manzoor','Packed':'Pack hua','Out For Delivery':'Delivery par',
+  'Delivered':'Pahunch gaya','Ready For Pickup':'Pickup ke liye taiyar','Picked Up':'Pickup hua','Cancelled':'Cancel hua',
+  'Pickup':'Pickup','Delivery':'Delivery','Manage quantities and shop visibility independently.':'Quantity aur shop mein dikhana alag se manage karein.',
+  'Review each weight and update its pricing.':'Har weight ki price dekhein aur badlein.',
+  'In stock':'Stock mein hai','Out of stock':'Stock khatam','Stock quantity':'Stock ki quantity',
+  'New quantity':'Nayi quantity','Stock is not tracked':'Stock count nahi rakhna',
+  'Mark out of stock':'Stock khatam mark karein','Set to zero':'Zero set karein','Hide from shop':'Shop se chhupaayein',
+  'Hide from shop?':'Shop se chhupaayein?','Edit price':'Price badlein','Replace special price and dates':'Special price aur dates badlein',
+  'Special price (₹)':'Special price (₹)','Start date':'Shuru ki date','End date':'Aakhri date',
+  'Manage products and their individual weights.':'Products aur unke weights manage karein.',
+  'Title':'Naam','Link type':'Link ka type','Link target':'Link ki jagah','Display order':'Dikhane ka kram',
+  'Set or replace dates':'Dates set karein','End date must follow start date.':'Aakhri date shuru ki date ke baad honi chahiye.',
+  'Store name':'Dukaan ka naam','Store phone':'Dukaan ka phone','WhatsApp number':'WhatsApp number',
+  'Store address':'Dukaan ka pata','Google Maps link':'Google Maps link','Minimum delivery order (₹)':'Delivery ka minimum order (₹)',
+  'Delivery charge (₹)':'Delivery charge (₹)','Shop hours (shown to customers)':'Dukaan ka samay',
+  'Home delivery enabled':'Home delivery chalu','Pickup enabled':'Pickup chalu',
+  'Review the current store settings.':'Dukaan ki abhi ki settings dekhein.',
+  'Exports and backup information':'Download aur backup ki jaankari','Exports':'Downloads','Backups':'Backups',
+  'No changes to save.':'Save karne ke liye koi badlav nahi hai.',
+  'Choose two different variants.':'Do alag weights chunein.','Offer saved.':'Offer save ho gaya.',
+  'Save this category order?':'Category ka order save karein?',
+  'Deactivate this category? Its products will leave the catalog.':'Category band karein? Iske products catalog mein nahi dikhenge.',
+  'Deactivate this offer?':'Offer band karein?','Deactivate this product?':'Product band karein?',
+  'Save this banner?':'Banner save karein?','Confirm delivery setting change?':'Delivery ka badlav confirm karein?',
+  'Save the changed store settings? These affect customers.':'Dukaan ki badli hui settings save karein? Inka asar customers par hoga.',
+  'Save this product?':'Product save karein?','Update stock quantity for ':'Stock update karein ',
+  'Enter a valid MRP.':'Sahi MRP likhein.','Enter a cancellation reason.':'Cancel karne ki wajah likhein.'
+});
+Object.assign(translations,{
+  'The current quantity is not included in the catalog response. Enter a replacement quantity, or explicitly choose untracked stock.':
+    'Abhi ki quantity catalog mein nahi milti. Nayi quantity likhein ya stock count na rakhne ka option chunein.',
+  'The customer catalog only exposes visible variants. Exact stock quantities are not included.':
+    'Catalog mein sirf dikhne wale weights hain. Exact stock quantity yahaan nahi milti.',
+  'The customer catalog provides the current selling price. Special-price dates and inactive offers are not available in this view.':
+    'Catalog mein abhi ki selling price dikhti hai. Special price ki dates yahaan nahi milti.',
+  'Existing special-price settings are not returned. Leave “Replace special price” off to preserve them.':
+    'Purani special price ki settings yahaan nahi milti. Unhe rakhne ke liye “Replace special price” off rakhein.',
+  'Enter a special price to preview savings.':'Bachat dekhne ke liye special price likhein.',
+  'When replacing, a blank special price clears the offer. Dates use India time.':'Special price khaali rakhne par offer hat jayega. Dates India ke samay mein hain.',
+  'Special price must be below MRP.':'Special price MRP se kam honi chahiye.',
+  'Enter a quantity or choose untracked stock.':'Quantity likhein ya stock count na rakhne ka option chunein.',
+  'Update stock quantity for ':'Stock quantity badlein ',
+  'Set stock quantity to zero?':'Stock quantity zero karein?',
+  'Item marked out of stock.':'Item ka stock khatam mark ho gaya.',
+  'Hide this variant from the shop? Stock will stay unchanged.':'Is weight ko shop se chhupaayein? Stock wahi rahega.',
+  'Variant hidden.':'Weight shop se chhup gaya.','Stock quantity updated.':'Stock update ho gaya.',
+  'Save this product?':'Product save karein?','Banner saved.':'Banner save ho gaya.',
+  'Shop settings saved.':'Dukaan ki settings save ho gayi.','Delivery setting updated.':'Delivery setting update ho gayi.',
+  'Turn off home delivery? Customers can still use pickup if it is enabled.':'Home delivery band karein? Pickup chalu ho toh customer use chun sakte hain.',
+  'Turn on home delivery using the existing minimum and charge?':'Maujooda minimum aur charge ke saath delivery chalu karein?',
+  'Turn on':'Chalu karein','Turn off':'Band karein','Retry connection':'Connection phir try karein',
+  'None':'Koi nahi','Website':'Website','Product':'Product','Start date':'Shuru ki date','End date':'Aakhri date',
+  'Showing 100 matches. Refine your search.':'100 results dikh rahe hain. Search aur saaf karein.',
+  'No matching visible products.':'Koi matching product nahi dikha.',
+  'Only currently active banners are returned by the catalog. Hosted image URLs are supported.':'Catalog mein sirf abhi ke active banners milte hain. Image URL bhi use kar sakte hain.',
+  'No currently active banners.':'Abhi koi active banner nahi hai.',
+  'Choose two different existing variants.':'Do alag maujooda weights chunein.',
+  'Choose FREE or GIFT.':'FREE ya GIFT chunein.',
+  'Quantities must be whole numbers between 1 and 99.':'Quantity 1 se 99 tak poori sankhya mein likhein.',
+  'Active offers need visible products and an available free item.':'Chalu offer ke liye products shop mein dikhne chahiye aur free item stock mein hona chahiye.',
+  'Category list changed. Refresh and try again.':'Category list badal gayi. Refresh karke phir try karein.',
+  'Offer not found. Refresh and try again.':'Offer nahi mila. Refresh karke phir try karein.',
+  'Try again':'Phir try karein','Refresh failed.':'Refresh nahi hua.'
+});
+const textOrigins = new WeakMap(), attrOrigins = new WeakMap();
+function localize(root) {
+  const walker = document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  let node;
+  while ((node = walker.nextNode())) {
+    if (node.parentElement?.closest('script,style,textarea,scalevibe-badge,#adminLanguage')) continue;
+    const current = node.nodeValue, saved = textOrigins.get(node);
+    const source = saved && current === saved.rendered ? saved.source : current;
+    const trimmed = source.trim(), translated = tr(trimmed);
+    const rendered = trimmed ? source.replace(trimmed,translated) : source;
+    textOrigins.set(node,{source,rendered});
+    if (current !== rendered) node.nodeValue = rendered;
+  }
+  const elements = root.nodeType === 1 ? [root,...root.querySelectorAll('[placeholder],[aria-label],[title]')] :
+    [...root.querySelectorAll('[placeholder],[aria-label],[title]')];
+  for (const el of elements) {
+    let saved = attrOrigins.get(el) || {}; attrOrigins.set(el,saved);
+    for (const attr of ['placeholder','aria-label','title']) {
+      if (!el.hasAttribute(attr)) continue;
+      const current = el.getAttribute(attr), previous = saved[attr];
+      const source = previous && current === previous.rendered ? previous.source : current;
+      const rendered = tr(source); saved[attr] = {source,rendered};
+      if (current !== rendered) el.setAttribute(attr,rendered);
+    }
+  }
+}
+document.querySelector('#adminLanguage').addEventListener('change',e => {
+  language = e.target.value === 'hi' ? 'hi' : 'en';
+  try { localStorage.setItem('patanjali_admin_language',language); } catch (_) {}
+  document.documentElement.lang = language === 'hi' ? 'hi-Latn' : 'en'; localize(document.body);
+});
+const observer = new MutationObserver(mutations => {
+  for (const m of mutations) {
+    if (m.type === 'characterData') {
+      if (m.target.parentElement) localize(m.target.parentElement);
+    } else if (m.type === 'attributes') localize(m.target);
+    else for (const n of m.addedNodes) if (n.nodeType === 1) localize(n); else if (n.parentElement) localize(n.parentElement);
+  }
+});
+localize(document.body);
+observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder','aria-label','title']});
+const baseConfirm = confirmAction;
+confirmAction = function(message) {
+  const translated = tr(message);
+  return baseConfirm(translated);
+};
+const compactBadge = window.matchMedia ? window.matchMedia('(max-width: 600px)') : null;
+function resizeBadge() {
+  const badge = document.querySelector('scalevibe-badge'); if (!badge) return;
+  if (compactBadge?.matches) badge.setAttribute('size','compact'); else badge.removeAttribute('size');
+}
+resizeBadge(); compactBadge?.addEventListener?.('change',resizeBadge);
+
+</script>
+<script>start();</script>
+</body>
+</html>
